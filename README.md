@@ -21,3 +21,16 @@ python manage.py makemigrations
 
 # створення аккаунта адміну
 python manage.py createsuperuser
+
+
+
+# Запуск після clone
+python -m venv .venv
+
+.venv/Scripts/activate
+
+pip install django
+
+python manage.py migrate
+
+python manage.py runserver
