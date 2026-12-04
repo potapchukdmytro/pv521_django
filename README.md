@@ -37,6 +37,8 @@ python -m venv .venv
 
 pip install django
 
+python -m pip install 'django-tailwind[cookiecutter,honcho,reload]'
+
 python manage.py migrate
 
 python manage.py runserver
