@@ -35,15 +35,15 @@ python -m venv .venv
 
 .venv/Scripts/activate
 
-pip install django
-
-python -m pip install 'django-tailwind[cookiecutter,honcho,reload]'
+pip install -r .\requirements.txt
 
 python manage.py migrate
 
 python manage.py runserver
 
+python manage.py tailwind install
 
+python manage.py tailwind start
 
 # встановлення django-tailwind
 python -m pip install 'django-tailwind[cookiecutter,honcho,reload]'
