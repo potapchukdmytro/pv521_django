@@ -1,0 +1,276 @@
+<footer class="bg-[#154B3D] text-white mt-12">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+        <!-- Основна частина footer -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <!-- Логотип та інформація -->
+            <div>
+                <a
+                    href="{% url 'home:index' %}"
+                    class="flex items-center gap-3"
+                >
+                    <i
+                        data-lucide="dice-5"
+                        class="w-12 h-12 text-orange-400"
+                    ></i>
+
+                    <span class="text-xl font-bold leading-tight">
+                        Магазин <br />
+                        настільних ігор
+                    </span>
+                </a>
+
+                <p class="mt-5 text-sm text-white/70 leading-relaxed">
+                    Настільні ігри для друзів, родини та яскравих емоцій.
+                    Збирайтеся разом та створюйте незабутні моменти!
+                </p>
+
+                <!-- Соціальні мережі -->
+                <div class="flex items-center gap-3 mt-6">
+                    <a
+                        href="#"
+                        aria-label="Instagram"
+                        class="bg-white/10 hover:bg-[#E9690C] p-3 rounded-xl transition-colors"
+                    >
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+
+                    <a
+                        href="#"
+                        aria-label="Facebook"
+                        class="bg-white/10 hover:bg-[#E9690C] p-3 rounded-xl transition-colors"
+                    >
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+
+                    <a
+                        href="#"
+                        aria-label="YouTube"
+                        class="bg-white/10 hover:bg-[#E9690C] p-3 rounded-xl transition-colors"
+                    >
+                        <i data-lucide="youtube" class="w-5 h-5"></i>
+                    </a>
+
+                    <a
+                        href="#"
+                        aria-label="Telegram"
+                        class="bg-white/10 hover:bg-[#E9690C] p-3 rounded-xl transition-colors"
+                    >
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Покупцям -->
+            <div>
+                <h3 class="text-lg font-bold mb-5">Покупцям</h3>
+
+                <ul class="space-y-3 text-sm text-white/70">
+                    <li>
+                        <a
+                            href="/catalog/"
+                            class="hover:text-orange-400 transition-colors"
+                        >
+                            Каталог товарів
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="/delivery/"
+                            class="hover:text-orange-400 transition-colors"
+                        >
+                            Доставка і оплата
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="/returns/"
+                            class="hover:text-orange-400 transition-colors"
+                        >
+                            Повернення товару
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="/warranty/"
+                            class="hover:text-orange-400 transition-colors"
+                        >
+                            Гарантія
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="/faq/"
+                            class="hover:text-orange-400 transition-colors"
+                        >
+                            Питання та відповіді
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Про магазин -->
+            <div>
+                <h3 class="text-lg font-bold mb-5">Про магазин</h3>
+
+                <ul class="space-y-3 text-sm text-white/70">
+                    <li>
+                        <a
+                            href="/about/"
+                            class="hover:text-orange-400 transition-colors"
+                        >
+                            Про нас
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="/contacts/"
+                            class="hover:text-orange-400 transition-colors"
+                        >
+                            Контакти
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="/reviews/"
+                            class="hover:text-orange-400 transition-colors"
+                        >
+                            Відгуки покупців
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="/blog/"
+                            class="hover:text-orange-400 transition-colors"
+                        >
+                            Блог про настільні ігри
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="/sales/"
+                            class="hover:text-orange-400 transition-colors"
+                        >
+                            Акції та знижки
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Контактна інформація -->
+            <div>
+                <h3 class="text-lg font-bold mb-5">Контакти</h3>
+
+                <div class="space-y-4 text-sm text-white/70">
+                    <div class="flex items-center gap-3">
+                        <i
+                            data-lucide="phone"
+                            class="w-5 h-5 text-orange-400 shrink-0"
+                        ></i>
+
+                        <span>+380 XX XXX XX XX</span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <i
+                            data-lucide="mail"
+                            class="w-5 h-5 text-orange-400 shrink-0"
+                        ></i>
+
+                        <span>shop@example.com</span>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <i
+                            data-lucide="clock"
+                            class="w-5 h-5 text-orange-400 shrink-0"
+                        ></i>
+
+                        <div>
+                            <p>Пн – Пт: 09:00 – 19:00</p>
+                            <p>Сб – Нд: 10:00 – 17:00</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <i
+                            data-lucide="map-pin"
+                            class="w-5 h-5 text-orange-400 shrink-0"
+                        ></i>
+
+                        <span>Україна</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Підписка на розсилку -->
+        <div
+            class="mt-10 pt-8 border-t border-white/20 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+        >
+            <div>
+                <h3 class="text-xl font-bold">Залишайтеся на зв’язку</h3>
+
+                <p class="text-sm text-white/70 mt-2">
+                    Підпишіться на новинки, акції та спеціальні пропозиції.
+                </p>
+            </div>
+
+            <form
+                action="/subscribe/"
+                method="post"
+                class="flex flex-col sm:flex-row gap-3 w-full lg:max-w-lg"
+            >
+                {% csrf_token %}
+
+                <input
+                    type="email"
+                    name="email"
+                    required
+                    aria-label="Електронна пошта"
+                    placeholder="Ваша e-mail адреса..."
+                    class="w-full min-w-0 bg-white text-gray-900 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-orange-400"
+                />
+
+                <button
+                    type="submit"
+                    class="flex items-center justify-center gap-2 bg-[#E9690C] hover:bg-orange-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors"
+                >
+                    Підписатися
+
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Нижня частина footer -->
+    <div class="bg-[#103C31] border-t border-white/10">
+        <div
+            class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-4"
+        >
+            <p class="text-sm text-white/60 text-center">
+                © {% now "Y" %} Магазин настільних ігор. Усі права захищені.
+            </p>
+
+            <div
+                class="flex flex-wrap justify-center gap-5 text-sm text-white/60"
+            >
+                <a href="/privacy/" class="hover:text-white transition-colors">
+                    Політика конфіденційності
+                </a>
+
+                <a href="/terms/" class="hover:text-white transition-colors">
+                    Умови використання
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>

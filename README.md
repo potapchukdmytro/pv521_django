@@ -1,3 +1,9 @@
+# створення віртуального середовища
+python -m venv .venv
+
+# запуск віртуального середовища
+.venv/Scripts/activate
+
 # встановлення django
 python -m pip install django
 
@@ -34,3 +40,17 @@ pip install django
 python manage.py migrate
 
 python manage.py runserver
+
+
+
+# встановлення django-tailwind
+python -m pip install 'django-tailwind[cookiecutter,honcho,reload]'
+
+# init tailwind
+python .\manage.py tailwind init
+
+# встановлення tailwind
+python manage.py tailwind install
+
+# запуск tailwind
+python manage.py tailwind start

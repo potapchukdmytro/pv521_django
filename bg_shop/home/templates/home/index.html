@@ -1,0 +1,472 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %} Головна | Магазин настільних ігор {% endblock %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <!-- Hero Section -->
+    <section
+        class="relative overflow-hidden rounded-3xl bg-[#F5E6D0] min-h-[380px]"
+    >
+        <!-- Фонове зображення -->
+        <img
+            src="{% static 'images/hero.jpg' %}"
+            alt="Настільні ігри"
+            class="absolute inset-0 w-full h-full object-cover"
+        />
+
+        <!-- Градієнт -->
+        <div
+            class="absolute inset-0 bg-gradient-to-r from-[#F5E6D0] via-[#F5E6D0]/90 to-transparent"
+        ></div>
+
+        <!-- Контент банера -->
+        <div class="relative z-10 max-w-xl px-8 md:px-12 py-16">
+            <span
+                class="inline-block mb-4 px-4 py-2 rounded-full bg-orange-100 text-orange-700 text-sm font-semibold"
+            >
+                Збирай друзів. Починай гру!
+            </span>
+
+            <h1
+                class="text-4xl md:text-5xl font-extrabold text-[#154B3D] leading-tight"
+            >
+                Світ настільних ігор у тебе вдома!
+            </h1>
+
+            <p class="mt-5 text-lg text-gray-700">
+                Великий вибір настільних ігор для друзів, родини та незабутніх
+                вечорів.
+            </p>
+
+            <a
+                href="/catalog/"
+                class="inline-flex items-center gap-3 mt-8 bg-[#E9690C] hover:bg-orange-700 text-white px-6 py-3 rounded-xl font-semibold transition-colors"
+            >
+                Переглянути каталог
+
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+        </div>
+    </section>
+    <!-- Популярні категорії -->
+    <section class="mt-10">
+        <div class="flex items-center justify-between mb-5">
+            <h2 class="text-2xl font-bold text-[#172321]">
+                Популярні категорії
+            </h2>
+
+            <a
+                href="/categories/"
+                class="flex items-center gap-2 text-[#154B3D] hover:text-orange-600"
+            >
+                Усі категорії
+
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
+            <!-- Сімейні -->
+            <a
+                href="/catalog/?category=family"
+                class="flex flex-col items-center gap-3 bg-[#F5E9D8] rounded-xl p-5 hover:bg-orange-100 hover:-translate-y-1 transition-all"
+            >
+                <i data-lucide="users-round" class="w-9 h-9 text-[#154B3D]"></i>
+
+                <span class="font-semibold text-sm text-center">
+                    Сімейні ігри
+                </span>
+            </a>
+
+            <!-- Для компанії -->
+            <a
+                href="/catalog/?category=party"
+                class="flex flex-col items-center gap-3 bg-[#F5E9D8] rounded-xl p-5 hover:bg-orange-100 hover:-translate-y-1 transition-all"
+            >
+                <i
+                    data-lucide="party-popper"
+                    class="w-9 h-9 text-[#154B3D]"
+                ></i>
+
+                <span class="font-semibold text-sm text-center">
+                    Для компанії
+                </span>
+            </a>
+
+            <!-- Стратегічні -->
+            <a
+                href="/catalog/?category=strategy"
+                class="flex flex-col items-center gap-3 bg-[#F5E9D8] rounded-xl p-5 hover:bg-orange-100 hover:-translate-y-1 transition-all"
+            >
+                <i data-lucide="castle" class="w-9 h-9 text-[#154B3D]"></i>
+
+                <span class="font-semibold text-sm text-center">
+                    Стратегічні
+                </span>
+            </a>
+
+            <!-- Карткові -->
+            <a
+                href="/catalog/?category=cards"
+                class="flex flex-col items-center gap-3 bg-[#F5E9D8] rounded-xl p-5 hover:bg-orange-100 hover:-translate-y-1 transition-all"
+            >
+                <i data-lucide="layers" class="w-9 h-9 text-[#154B3D]"></i>
+
+                <span class="font-semibold text-sm text-center">
+                    Карткові ігри
+                </span>
+            </a>
+
+            <!-- Рольові -->
+            <a
+                href="/catalog/?category=roleplay"
+                class="flex flex-col items-center gap-3 bg-[#F5E9D8] rounded-xl p-5 hover:bg-orange-100 hover:-translate-y-1 transition-all"
+            >
+                <i data-lucide="dice-5" class="w-9 h-9 text-[#154B3D]"></i>
+
+                <span class="font-semibold text-sm text-center">
+                    Рольові ігри
+                </span>
+            </a>
+
+            <!-- Кооперативні -->
+            <a
+                href="/catalog/?category=cooperative"
+                class="flex flex-col items-center gap-3 bg-[#F5E9D8] rounded-xl p-5 hover:bg-orange-100 hover:-translate-y-1 transition-all"
+            >
+                <i data-lucide="handshake" class="w-9 h-9 text-[#154B3D]"></i>
+
+                <span class="font-semibold text-sm text-center">
+                    Кооперативні
+                </span>
+            </a>
+
+            <!-- Дитячі -->
+            <a
+                href="/catalog/?category=kids"
+                class="flex flex-col items-center gap-3 bg-[#F5E9D8] rounded-xl p-5 hover:bg-orange-100 hover:-translate-y-1 transition-all"
+            >
+                <i data-lucide="baby" class="w-9 h-9 text-[#154B3D]"></i>
+
+                <span class="font-semibold text-sm text-center">
+                    Дитячі ігри
+                </span>
+            </a>
+
+            <!-- Аксесуари -->
+            <a
+                href="/catalog/?category=accessories"
+                class="flex flex-col items-center gap-3 bg-[#F5E9D8] rounded-xl p-5 hover:bg-orange-100 hover:-translate-y-1 transition-all"
+            >
+                <i data-lucide="settings" class="w-9 h-9 text-[#154B3D]"></i>
+
+                <span class="font-semibold text-sm text-center">
+                    Аксесуари
+                </span>
+            </a>
+        </div>
+    </section>
+    <!-- Популярні товари -->
+    <section class="mt-12">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold text-[#172321]">Популярні товари</h2>
+
+            <a
+                href="/catalog/"
+                class="flex items-center gap-2 text-[#154B3D] hover:text-orange-600"
+            >
+                Усі товари
+
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Картка товару -->
+            <article
+                class="group bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all"
+            >
+                <!-- Зображення товару -->
+                <div class="relative bg-[#F8F3EB] p-5">
+                    <!-- Позначка -->
+                    <span
+                        class="absolute top-3 left-3 bg-[#E9690C] text-white text-xs font-bold px-3 py-1 rounded-full z-10"
+                    >
+                        Хіт продажу
+                    </span>
+
+                    <!-- Обране -->
+                    <button
+                        type="button"
+                        aria-label="Додати в обране"
+                        class="absolute top-3 right-3 bg-white rounded-full p-2 shadow-sm hover:text-red-500 transition-colors z-10"
+                    >
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                    </button>
+
+                    <a href="/product/1/">
+                        <img
+                            src="{% static 'images/products/game1.jpg' %}"
+                            alt="Колонізатори"
+                            class="w-full h-52 object-contain group-hover:scale-105 transition-transform duration-300"
+                        />
+                    </a>
+                </div>
+
+                <!-- Інформація -->
+                <div class="p-4">
+                    <span class="text-xs text-gray-500">
+                        Стратегічні ігри
+                    </span>
+
+                    <a href="/product/1/">
+                        <h3 class="mt-1 text-lg font-bold hover:text-[#154B3D]">
+                            Колонізатори
+                        </h3>
+                    </a>
+
+                    <!-- Рейтинг -->
+                    <div class="flex items-center gap-2 mt-2">
+                        <span class="text-amber-500"> ★★★★★ </span>
+
+                        <span class="text-xs text-gray-500"> (256) </span>
+                    </div>
+
+                    <!-- Характеристики -->
+                    <div
+                        class="flex items-center gap-4 mt-4 text-sm text-gray-500"
+                    >
+                        <span class="flex items-center gap-1">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+
+                            3–4
+                        </span>
+
+                        <span class="flex items-center gap-1">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+
+                            60–90 хв
+                        </span>
+                    </div>
+
+                    <div class="border-t border-gray-100 mt-4 pt-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xl font-extrabold">
+                                1 299 ₴
+                            </span>
+
+                            <button
+                                type="button"
+                                class="flex items-center gap-2 bg-[#E9690C] hover:bg-orange-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
+                            >
+                                <i
+                                    data-lucide="shopping-cart"
+                                    class="w-4 h-4"
+                                ></i>
+
+                                Купити
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Тут додаються інші картки товарів -->
+        </div>
+    </section>
+    <!-- Рекламні банери -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+        <!-- Акції -->
+        <div
+            class="relative overflow-hidden rounded-2xl bg-[#FCE3C3] min-h-[240px]"
+        >
+            <img
+                src="{% static 'images/sale.jpg' %}"
+                alt="Акції та знижки"
+                class="absolute right-0 top-0 h-full w-full object-cover"
+            />
+
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-[#FCE3C3] via-[#FCE3C3]/90 to-transparent"
+            ></div>
+
+            <div class="relative z-10 p-8 max-w-xs">
+                <h2 class="text-3xl font-extrabold text-orange-700">
+                    Акції та знижки
+                </h2>
+
+                <p class="mt-3 text-gray-700">
+                    Вигідні пропозиції на улюблені ігри!
+                </p>
+
+                <a
+                    href="/sales/"
+                    class="inline-flex items-center gap-2 mt-6 bg-[#E9690C] hover:bg-orange-700 text-white rounded-xl px-5 py-3 font-semibold"
+                >
+                    Детальніше
+
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Новинки -->
+        <div
+            class="relative overflow-hidden rounded-2xl bg-[#D6EAF1] min-h-[240px]"
+        >
+            <img
+                src="{% static 'images/new.jpg' %}"
+                alt="Новинки настільних ігор"
+                class="absolute right-0 top-0 w-full h-full object-cover"
+            />
+
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-[#D6EAF1] via-[#D6EAF1]/90 to-transparent"
+            ></div>
+
+            <div class="relative z-10 p-8 max-w-xs">
+                <h2 class="text-3xl font-extrabold text-[#154B3D]">
+                    Новинки вже у продажу!
+                </h2>
+
+                <p class="mt-3 text-gray-700">Свіжі ігри для нових вражень!</p>
+
+                <a
+                    href="/new/"
+                    class="inline-flex items-center gap-2 mt-6 bg-[#154B3D] hover:bg-green-900 text-white rounded-xl px-5 py-3 font-semibold"
+                >
+                    Детальніше
+
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Переваги магазину -->
+    <section class="mt-12 bg-[#F5E9D8] rounded-2xl p-6 md:p-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="flex items-center gap-4">
+                <i data-lucide="truck" class="w-10 h-10 text-[#154B3D]"></i>
+
+                <div>
+                    <h3 class="font-bold">Швидка доставка</h3>
+
+                    <p class="text-sm text-gray-600">По всій Україні</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <i
+                    data-lucide="shield-check"
+                    class="w-10 h-10 text-[#154B3D]"
+                ></i>
+
+                <div>
+                    <h3 class="font-bold">Гарантія якості</h3>
+
+                    <p class="text-sm text-gray-600">
+                        Оригінальні настільні ігри
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <i data-lucide="wallet" class="w-10 h-10 text-[#154B3D]"></i>
+
+                <div>
+                    <h3 class="font-bold">Зручна оплата</h3>
+
+                    <p class="text-sm text-gray-600">Різні способи оплати</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <i data-lucide="headset" class="w-10 h-10 text-[#154B3D]"></i>
+
+                <div>
+                    <h3 class="font-bold">Консультація</h3>
+
+                    <p class="text-sm text-gray-600">Допоможемо обрати гру</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Відгуки -->
+    <section class="mt-12 mb-8">
+        <h2 class="text-2xl font-bold mb-6">Відгуки наших клієнтів</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Відгук 1 -->
+            <article class="bg-white border border-gray-200 rounded-2xl p-5">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-11 h-11 rounded-full bg-green-100 text-[#154B3D] flex items-center justify-center font-bold text-lg"
+                    >
+                        О
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold">Олексій</h3>
+
+                        <span class="text-amber-500"> ★★★★★ </span>
+                    </div>
+                </div>
+
+                <p class="mt-4 text-sm leading-relaxed text-gray-600">
+                    Чудовий магазин! Великий вибір, швидка доставка і все
+                    надійно запаковано. Рекомендую!
+                </p>
+            </article>
+
+            <!-- Відгук 2 -->
+            <article class="bg-white border border-gray-200 rounded-2xl p-5">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-11 h-11 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-lg"
+                    >
+                        М
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold">Марія</h3>
+
+                        <span class="text-amber-500"> ★★★★★ </span>
+                    </div>
+                </div>
+
+                <p class="mt-4 text-sm leading-relaxed text-gray-600">
+                    Замовляла гру на подарунок. Дуже сподобалося обслуговування
+                    та швидкість доставки.
+                </p>
+            </article>
+
+            <!-- Відгук 3 -->
+            <article class="bg-white border border-gray-200 rounded-2xl p-5">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-11 h-11 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-lg"
+                    >
+                        А
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold">Андрій</h3>
+
+                        <span class="text-amber-500"> ★★★★★ </span>
+                    </div>
+                </div>
+
+                <p class="mt-4 text-sm leading-relaxed text-gray-600">
+                    Гарний асортимент настільних ігор. Особливо подобаються
+                    регулярні новинки та цікаві акції.
+                </p>
+            </article>
+        </div>
+    </section>
+</div>
+
+{% endblock %}

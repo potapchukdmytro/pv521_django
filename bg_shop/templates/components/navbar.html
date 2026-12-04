@@ -1,0 +1,175 @@
+<header class="bg-[#FCF5E9]">
+
+    <!-- Верхня панель -->
+    <div class="max-w-7xl mx-auto px-6 py-4 
+                flex items-center justify-between gap-8">
+
+        <!-- Логотип -->
+        <a href="{% url 'home:index' %}" class="flex items-center gap-3 text-[#154B3D]">
+
+            <i data-lucide="dice-5"
+               class="w-12 h-12">
+            </i>
+
+            <span class="text-xl font-bold leading-tight">
+                Магазин <br>
+                настільних ігор
+            </span>
+
+        </a>
+
+        <!-- Пошук -->
+        <form action="/search/" method="get"
+              class="hidden md:flex flex-1 max-w-xl">
+
+            <div class="relative w-full">
+
+                <i data-lucide="search"
+                   class="absolute left-4 top-1/2 
+                          -translate-y-1/2 w-5 h-5
+                          text-gray-500">
+                </i>
+
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="Пошук настільних ігор..."
+                    class="w-full rounded-full border 
+                           border-gray-300 bg-white
+                           py-3 pl-12 pr-4 outline-none
+                           focus:border-[#154B3D]
+                           focus:ring-1 focus:ring-[#154B3D]"
+                >
+
+            </div>
+
+        </form>
+
+        <!-- Панель користувача -->
+        <div class="flex items-center gap-5">
+
+            <!-- Обране -->
+            <a href="/favorites/"
+               class="flex items-center gap-2
+                      hover:text-orange-600 transition-colors">
+
+                <i data-lucide="heart" class="w-6 h-6"></i>
+
+                <span class="hidden lg:inline">
+                    Обране
+                </span>
+
+            </a>
+
+            <!-- Профіль -->
+            <a href="/login/"
+               class="flex items-center gap-2
+                      hover:text-orange-600 transition-colors">
+
+                <i data-lucide="user-round" class="w-6 h-6"></i>
+
+                <span class="hidden lg:inline">
+                    Увійти
+                </span>
+
+            </a>
+
+            <!-- Кошик -->
+            <a href="/cart/"
+               class="flex items-center gap-2
+                      bg-[#E9690C] hover:bg-orange-700
+                      text-white px-5 py-3 rounded-xl
+                      font-semibold transition-colors">
+
+                <i data-lucide="shopping-cart"
+                   class="w-5 h-5">
+                </i>
+
+                <span>Кошик (0)</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Нижня панель навігації -->
+    <nav class="bg-[#154B3D] text-white">
+
+        <div class="max-w-7xl mx-auto px-6
+                    flex items-center gap-8
+                    overflow-x-auto whitespace-nowrap">
+
+            <!-- Категорії -->
+            <a href="/catalog/"
+               class="flex items-center gap-3 py-4 pr-6
+                      border-r border-white/20
+                      font-semibold hover:text-orange-300
+                      transition-colors">
+
+                <i data-lucide="menu" class="w-5 h-5"></i>
+
+                Категорії
+
+                <i data-lucide="chevron-down"
+                   class="w-4 h-4">
+                </i>
+
+            </a>
+
+            <a href="/popular/"
+               class="py-4 hover:text-orange-300 transition-colors">
+                Популярні товари
+            </a>
+
+            <a href="/new/"
+               class="flex items-center gap-2 py-4
+                      hover:text-orange-300 transition-colors">
+
+                Новинки
+
+                <span class="bg-sky-600 text-white text-xs
+                             font-bold px-2 py-0.5 rounded-full">
+                    NEW
+                </span>
+
+            </a>
+
+            <a href="/sales/"
+               class="flex items-center gap-2 py-4
+                      hover:text-orange-300 transition-colors">
+
+                Акції
+
+                <span class="bg-orange-500 text-white
+                             text-xs px-2 py-0.5 rounded-full">
+                    %
+                </span>
+
+            </a>
+
+            <a href="/bestsellers/"
+               class="py-4 hover:text-orange-300 transition-colors">
+                Бестселери
+            </a>
+
+            <a href="/accessories/"
+               class="py-4 hover:text-orange-300 transition-colors">
+                Аксесуари
+            </a>
+
+            <a href="/certificates/"
+               class="flex items-center gap-2 ml-auto py-4
+                      hover:text-orange-300 transition-colors">
+
+                <i data-lucide="gift" class="w-5 h-5"></i>
+
+                Сертифікати
+
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
