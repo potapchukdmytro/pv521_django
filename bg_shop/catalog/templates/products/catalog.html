@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Каталог настільних ігор
+{% endblock %}
+
+{% block content %}
+
+<main class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+
+    <!-- Навігаційний шлях -->
+    <nav class="mb-5 flex items-center gap-2 text-sm text-gray-500">
+
+        <a href="/"
+           class="flex items-center gap-2 text-[#15483E]
+                  hover:underline">
+
+            <i data-lucide="house" class="h-4 w-4"></i>
+            Головна
+        </a>
+
+        <i data-lucide="chevron-right" class="h-4 w-4"></i>
+
+        <span>Каталог</span>
+
+    </nav>
+
+    <!-- Заголовок -->
+    <div class="mb-8">
+
+        <h1 class="mb-2 text-3xl font-extrabold
+                   text-[#15483E] md:text-4xl">
+
+            Каталог настільних ігор
+        </h1>
+
+        <p class="text-gray-600">
+            Знайди ідеальну гру для будь-якої компанії,
+            настрою та події.
+        </p>
+
+    </div>
+
+    <!-- Основний контейнер -->
+    <div class="grid grid-cols-1 items-start gap-6
+                lg:grid-cols-[250px_minmax(0,1fr)]">
+
+        <!-- Панель фільтрів -->
+        <aside class="rounded-2xl bg-[#F5EBDD] p-5">
+
+            {% include 'products/components/filter.html' with genres=genres %}
+
+        </aside>
+
+        <!-- Права частина каталогу -->
+        <section class="min-w-0">
+
+            <!-- Кількість товарів та сортування -->
+            <div class="mb-5 flex flex-wrap items-center
+                        justify-between gap-3">
+
+                <p class="text-sm text-gray-500">
+
+                    Знайдено товарів:
+
+                    <span class="font-semibold text-[#15483E]">
+                        {{ products|length }}
+                    </span>
+
+                </p>
+
+                <!-- Сортування -->
+                <select name="sort"
+                        form="filter-form"
+                        onchange="this.form.submit()"
+                        class="rounded-lg border border-gray-300
+                               bg-white px-4 py-2.5 text-sm
+                               text-gray-700 outline-none
+                               focus:border-[#15483E]">
+
+                    <option value=""
+                            {% if not request.GET.sort %}selected{% endif %}>
+                        За замовчуванням
+                    </option>
+
+                    <option value="price_asc"
+                            {% if request.GET.sort == 'price_asc' %}selected{% endif %}>
+                        Від дешевих до дорогих
+                    </option>
+
+                    <option value="price_desc"
+                            {% if request.GET.sort == 'price_desc' %}selected{% endif %}>
+                        Від дорогих до дешевих
+                    </option>
+
+                    <option value="rating"
+                            {% if request.GET.sort == 'rating' %}selected{% endif %}>
+                        За рейтингом
+                    </option>
+
+                    <option value="name"
+                            {% if request.GET.sort == 'name' %}selected{% endif %}>
+                        За назвою
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Сітка товарів -->
+            <div class="grid grid-cols-1 gap-5
+                        sm:grid-cols-2 xl:grid-cols-3">
+
+                {% for product in products %}
+
+                    {% include 'products/components/product_card.html' with product=product %}
+
+                {% empty %}
+
+                    <div class="col-span-full flex flex-col
+                                items-center justify-center
+                                rounded-xl border border-dashed
+                                border-gray-300 py-20 text-center">
+
+                        <i data-lucide="package-search"
+                           class="mb-4 h-14 w-14
+                                  text-[#15483E]/50"></i>
+
+                        <h3 class="mb-2 text-xl font-bold
+                                   text-[#15483E]">
+                            Товарів не знайдено
+                        </h3>
+
+                        <p class="mb-5 text-sm text-gray-500">
+                            Спробуйте змінити параметри фільтрації.
+                        </p>
+
+                        <a href="{{ request.path }}"
+                           class="rounded-lg bg-[#EF7108]
+                                  px-5 py-3 text-sm font-semibold
+                                  text-white hover:bg-[#D85D00]">
+
+                            Переглянути всі товари
+
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

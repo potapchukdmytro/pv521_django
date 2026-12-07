@@ -39,7 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'tailwind',
     'theme',
-    'home'
+    'home',
+    'catalog'
 ]
 
 MIDDLEWARE = [

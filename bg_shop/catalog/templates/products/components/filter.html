@@ -1,0 +1,263 @@
+<form method="get" id="filter-form">
+                <!-- Заголовок фільтрів -->
+                <div class="mb-5 flex items-center justify-between">
+
+                    <h2 class="text-xl font-bold text-[#15483E]">
+                        Фільтри
+                    </h2>
+
+                    <i data-lucide="sliders-horizontal"
+                       class="h-5 w-5 text-[#15483E]"></i>
+
+                </div>
+
+                <!-- Жанри -->
+                <details open class="border-b border-[#DDD3C3] pb-5">
+
+                    <summary class="mb-4 flex cursor-pointer
+                                    list-none items-center
+                                    justify-between font-bold
+                                    text-[#15483E]">
+
+                        Жанр
+
+                        <i data-lucide="chevron-down"
+                           class="h-4 w-4"></i>
+
+                    </summary>
+
+                    <div class="space-y-3">
+
+                        {% for genre in genres %}
+
+                            <label class="flex cursor-pointer
+                                          items-center gap-3
+                                          text-sm text-gray-700">
+
+                                <input type="checkbox"
+                                       name="genre"
+                                       value="{{ genre.id }}"
+                                       {% if genre.id|stringformat:"s" in selected_genres %}
+                                           checked
+                                       {% endif %}
+                                       class="h-4 w-4 rounded
+                                              accent-[#EF7108]">
+
+                                {{ genre.name }}
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                </details>
+
+                <!-- Ціна -->
+                <details open
+                         class="border-b border-[#DDD3C3] py-5">
+
+                    <summary class="mb-4 flex cursor-pointer
+                                    list-none items-center
+                                    justify-between font-bold
+                                    text-[#15483E]">
+
+                        Ціна
+
+                        <i data-lucide="chevron-down"
+                           class="h-4 w-4"></i>
+
+                    </summary>
+
+                    <div class="grid grid-cols-2 gap-2">
+
+                        <div>
+                            <label class="mb-1 block text-xs
+                                          text-gray-500">
+                                Від, ₴
+                            </label>
+
+                            <input type="number"
+                                   name="min_price"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="0"
+                                   value="{{ request.GET.min_price }}"
+                                   class="w-full rounded-lg border
+                                          border-gray-300 bg-white
+                                          px-3 py-2 text-sm
+                                          outline-none
+                                          focus:border-[#15483E]">
+                        </div>
+
+                        <div>
+                            <label class="mb-1 block text-xs
+                                          text-gray-500">
+                                До, ₴
+                            </label>
+
+                            <input type="number"
+                                   name="max_price"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="5000"
+                                   value="{{ request.GET.max_price }}"
+                                   class="w-full rounded-lg border
+                                          border-gray-300 bg-white
+                                          px-3 py-2 text-sm
+                                          outline-none
+                                          focus:border-[#15483E]">
+                        </div>
+
+                    </div>
+
+                </details>
+
+                <!-- Мова -->
+                <details class="border-b border-[#DDD3C3] py-5">
+
+                    <summary class="flex cursor-pointer list-none
+                                    items-center justify-between
+                                    font-bold text-[#15483E]">
+
+                        Мова
+
+                        <i data-lucide="chevron-down"
+                           class="h-4 w-4"></i>
+
+                    </summary>
+
+                    <div class="mt-4 space-y-3">
+
+                        {% for language in languages %}
+
+                            <label class="flex cursor-pointer
+                                          items-center gap-3 text-sm">
+
+                                <input type="checkbox"
+                                       name="language"
+                                       value="{{ language }}"
+                                       {% if language in selected_languages %}
+                                           checked
+                                       {% endif %}
+                                       class="h-4 w-4 accent-[#EF7108]">
+
+                                {{ language }}
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                </details>
+
+                <!-- Кількість гравців -->
+                <details class="border-b border-[#DDD3C3] py-5">
+
+                    <summary class="flex cursor-pointer list-none
+                                    items-center justify-between
+                                    font-bold text-[#15483E]">
+
+                        Кількість гравців
+
+                        <i data-lucide="chevron-down"
+                           class="h-4 w-4"></i>
+
+                    </summary>
+
+                    <div class="mt-4 space-y-3">
+
+                        {% for players in players_options %}
+
+                            <label class="flex cursor-pointer
+                                          items-center gap-3 text-sm">
+
+                                <input type="checkbox"
+                                       name="players"
+                                       value="{{ players }}"
+                                       {% if players in selected_players %}
+                                           checked
+                                       {% endif %}
+                                       class="h-4 w-4 accent-[#EF7108]">
+
+                                {{ players }}
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                </details>
+
+                <!-- Час гри -->
+                <details class="border-b border-[#DDD3C3] py-5">
+
+                    <summary class="flex cursor-pointer list-none
+                                    items-center justify-between
+                                    font-bold text-[#15483E]">
+
+                        Час гри
+
+                        <i data-lucide="chevron-down"
+                           class="h-4 w-4"></i>
+
+                    </summary>
+
+                    <div class="mt-4 space-y-3">
+
+                        {% for play_time in play_time_options %}
+
+                            <label class="flex cursor-pointer
+                                          items-center gap-3 text-sm">
+
+                                <input type="checkbox"
+                                       name="play_time"
+                                       value="{{ play_time }}"
+                                       {% if play_time in selected_play_times %}
+                                           checked
+                                       {% endif %}
+                                       class="h-4 w-4 accent-[#EF7108]">
+
+                                {{ play_time }}
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                </details>
+
+                <!-- Кнопки фільтрів -->
+                <div class="mt-5 space-y-3">
+
+                    <button type="submit"
+                            class="w-full rounded-lg bg-[#EF7108]
+                                   px-4 py-3 text-sm font-semibold
+                                   text-white transition
+                                   hover:bg-[#D85D00]">
+
+                        Застосувати фільтри
+
+                    </button>
+
+                    <a href="{{ request.path }}"
+                       class="flex w-full items-center justify-center
+                              gap-2 rounded-lg border
+                              border-[#15483E]/50 px-4 py-3
+                              text-sm font-semibold text-[#15483E]
+                              transition hover:bg-[#15483E]
+                              hover:text-white">
+
+                        <i data-lucide="rotate-ccw"
+                           class="h-4 w-4"></i>
+
+                        Скинути фільтри
+
+                    </a>
+
+                </div>
+
+            </form>
