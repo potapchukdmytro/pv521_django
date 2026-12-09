@@ -40,7 +40,8 @@ INSTALLED_APPS = [
     'tailwind',
     'theme',
     'home',
-    'catalog'
+    'catalog',
+    'account'
 ]
 
 MIDDLEWARE = [
