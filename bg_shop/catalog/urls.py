@@ -4,5 +4,6 @@ from . import views
 app_name = 'catalog'
 
 urlpatterns = [
-    path('', views.catalog, name='catalog')
+    path('', views.catalog, name='catalog'),
+    path('<int:id>/', views.product_detail, name='product_detail')
 ]
