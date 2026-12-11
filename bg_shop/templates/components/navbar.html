@@ -62,17 +62,29 @@
             </a>
 
             <!-- Профіль -->
-            <a href="{% url 'account:register' %}"
-               class="flex items-center gap-2
-                      hover:text-orange-600 transition-colors">
+            {% if user.is_authenticated %}
+                <a href="{% url 'account:profile' %}"
+                class="flex items-center gap-2
+                        hover:text-orange-600 transition-colors">
 
-                <i data-lucide="user-round" class="w-6 h-6"></i>
+                    <i data-lucide="user-round" class="w-6 h-6"></i>
 
-                <span class="hidden lg:inline">
-                    Увійти
-                </span>
+                    <span class="hidden lg:inline">
+                        Профіль
+                    </span>
+                </a>
+            {% else %}
+                <a href="{% url 'account:login' %}"
+                class="flex items-center gap-2
+                        hover:text-orange-600 transition-colors">
 
-            </a>
+                    <i data-lucide="user-round" class="w-6 h-6"></i>
+
+                    <span class="hidden lg:inline">
+                        Увійти
+                    </span>
+                </a>
+            {% endif %}
 
             <!-- Кошик -->
             <a href="/cart/"

@@ -1,0 +1,712 @@
+{% extends 'base.html' %}
+
+{% block title %}Профіль{% endblock %}
+
+{% block content %}
+
+<main class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+
+    <!-- Навігаційний шлях -->
+    <nav class="mb-8 flex items-center gap-2 text-sm text-gray-500">
+
+        <a href="{% url 'home:index' %}" class="flex items-center gap-2 hover:text-[#15483E]">
+            <i data-lucide="house" class="h-4 w-4"></i>
+            Головна
+        </a>
+
+        <i data-lucide="chevron-right" class="h-4 w-4"></i>
+
+        <span class="font-medium text-[#15483E]">
+            Особистий кабінет
+        </span>
+
+    </nav>
+
+    <!-- Заголовок сторінки -->
+    <div class="mb-8">
+
+        <h1 class="mb-2 text-3xl font-extrabold text-[#15483E]
+                   md:text-4xl">
+            Особистий кабінет
+        </h1>
+
+        <p class="text-gray-500">
+            Керуйте своїм профілем, замовленнями та обраними товарами.
+        </p>
+
+    </div>
+
+    <div class="grid grid-cols-1 items-start gap-8
+                lg:grid-cols-[280px_minmax(0,1fr)]">
+
+        <!-- Бічна панель -->
+        <aside class="overflow-hidden rounded-2xl
+                      border border-gray-200 bg-white">
+
+            <!-- Інформація про користувача -->
+            <div class="bg-[#15483E] px-6 py-8 text-center text-white">
+
+                <!-- Аватар -->
+                <div class="mx-auto mb-4 flex h-20 w-20 items-center
+                            justify-center rounded-full border-4
+                            border-white/20 bg-[#F5EBDD]
+                            text-3xl font-bold text-[#15483E]">
+
+                    {{ user.username|first|upper }}
+
+                </div>
+
+                <h2 class="break-words text-xl font-bold">
+                    {{ user.username }}
+                </h2>
+
+                <p class="mt-1 break-all text-sm text-white/70">
+                    {{ user.email }}
+                </p>
+
+            </div>
+
+            <!-- Меню профілю -->
+            <nav class="space-y-2 p-4">
+
+                <!-- Активна сторінка -->
+                <a href="#personal-info"
+                   class="flex items-center gap-3 rounded-xl
+                          bg-[#F5EBDD] px-4 py-3.5
+                          text-sm font-semibold text-[#15483E]">
+
+                    <i data-lucide="user-round" class="h-5 w-5"></i>
+
+                    Мій профіль
+
+                    <i data-lucide="chevron-right"
+                       class="ml-auto h-4 w-4"></i>
+
+                </a>
+
+                <a href="#orders"
+                   class="flex items-center gap-3 rounded-xl
+                          px-4 py-3.5 text-sm font-medium
+                          text-gray-600 transition hover:bg-[#FAF6EF]
+                          hover:text-[#15483E]">
+
+                    <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+
+                    Мої замовлення
+
+                </a>
+
+                <a href="#favorites"
+                   class="flex items-center gap-3 rounded-xl
+                          px-4 py-3.5 text-sm font-medium
+                          text-gray-600 transition hover:bg-[#FAF6EF]
+                          hover:text-[#15483E]">
+
+                    <i data-lucide="heart" class="h-5 w-5"></i>
+
+                    Обрані товари
+
+                </a>
+
+                <a href="#settings"
+                   class="flex items-center gap-3 rounded-xl
+                          px-4 py-3.5 text-sm font-medium
+                          text-gray-600 transition hover:bg-[#FAF6EF]
+                          hover:text-[#15483E]">
+
+                    <i data-lucide="settings" class="h-5 w-5"></i>
+
+                    Налаштування
+
+                </a>
+
+                <!-- Вихід з акаунту -->
+                <div class="mt-4 border-t border-gray-200 pt-4">
+
+                    <form method="POST" action="{% url 'account:logout' %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="flex w-full items-center gap-3
+                                       rounded-xl px-4 py-3.5
+                                       text-sm font-semibold text-red-600
+                                       transition hover:bg-red-50">
+
+                            <i data-lucide="log-out"
+                               class="h-5 w-5"></i>
+
+                            Вийти з акаунту
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </nav>
+
+        </aside>
+
+        <!-- Основна частина профілю -->
+        <div class="min-w-0 space-y-8">
+
+            <!-- Привітання -->
+            <section class="relative overflow-hidden rounded-2xl
+                            bg-[#F5EBDD] p-6 md:p-8">
+
+                <div class="absolute -right-12 -top-12 h-48 w-48
+                            rounded-full bg-[#15483E]/5"></div>
+
+                <div class="absolute -bottom-16 right-24 h-40 w-40
+                            rounded-full bg-[#EF7108]/5"></div>
+
+                <div class="relative z-10 flex items-center
+                            justify-between gap-4">
+
+                    <div>
+
+                        <span class="mb-3 inline-block rounded-full
+                                     bg-white/70 px-3 py-1.5
+                                     text-xs font-semibold
+                                     text-[#D85D00]">
+
+                            Збирай друзів. Починай гру!
+
+                        </span>
+
+                        <h2 class="mb-2 text-2xl font-extrabold
+                                   text-[#15483E] md:text-3xl">
+
+                            Вітаємо, {{ user.first_name|default:user.username }}!
+
+                        </h2>
+
+                        <p class="max-w-lg text-sm leading-relaxed
+                                  text-gray-600">
+
+                            Раді бачити вас у нашому магазині.
+                            Відкривайте нові ігри, зберігайте улюблені
+                            товари та створюйте незабутні моменти.
+
+                        </p>
+
+                    </div>
+
+                    <i data-lucide="dices"
+                       class="hidden h-24 w-24 shrink-0
+                              text-[#15483E]/20 sm:block"></i>
+
+                </div>
+
+            </section>
+
+            <!-- Швидкий доступ -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+
+                <!-- Замовлення -->
+                <a href="#orders"
+                   class="rounded-2xl border border-gray-200
+                          bg-white p-5 transition hover:shadow-md">
+
+                    <div class="mb-4 inline-flex rounded-xl
+                                bg-[#F5EBDD] p-3">
+
+                        <i data-lucide="shopping-bag"
+                           class="h-6 w-6 text-[#15483E]"></i>
+
+                    </div>
+
+                    <p class="mb-1 text-2xl font-extrabold
+                              text-[#15483E]">
+
+                        {{ orders_count|default:0 }}
+
+                    </p>
+
+                    <p class="text-sm text-gray-500">
+                        Замовлень
+                    </p>
+
+                </a>
+
+                <!-- Обрані товари -->
+                <a href="#favorites"
+                   class="rounded-2xl border border-gray-200
+                          bg-white p-5 transition hover:shadow-md">
+
+                    <div class="mb-4 inline-flex rounded-xl
+                                bg-orange-50 p-3">
+
+                        <i data-lucide="heart"
+                           class="h-6 w-6 text-[#EF7108]"></i>
+
+                    </div>
+
+                    <p class="mb-1 text-2xl font-extrabold
+                              text-[#15483E]">
+
+                        {{ favorites_count|default:0 }}
+
+                    </p>
+
+                    <p class="text-sm text-gray-500">
+                        Обраних товарів
+                    </p>
+
+                </a>
+
+                <!-- Дата реєстрації -->
+                <div class="rounded-2xl border border-gray-200
+                            bg-white p-5">
+
+                    <div class="mb-4 inline-flex rounded-xl
+                                bg-[#F5EBDD] p-3">
+
+                        <i data-lucide="calendar-days"
+                           class="h-6 w-6 text-[#15483E]"></i>
+
+                    </div>
+
+                    <p class="mb-1 text-2xl font-extrabold
+                              text-[#15483E]">
+
+                        {{ user.date_joined|date:"d.m.Y" }}
+
+                    </p>
+
+                    <p class="text-sm text-gray-500">
+                        Дата реєстрації
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Особиста інформація -->
+            <section id="personal-info"
+                     class="rounded-2xl border border-gray-200
+                            bg-white p-6 md:p-8">
+
+                <div class="mb-6 flex flex-wrap items-center
+                            justify-between gap-4">
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="rounded-xl bg-[#F5EBDD] p-3">
+
+                            <i data-lucide="contact"
+                               class="h-6 w-6 text-[#15483E]"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2 class="text-xl font-bold text-[#15483E]">
+                                Особиста інформація
+                            </h2>
+
+                            <p class="mt-1 text-sm text-gray-500">
+                                Основні дані вашого акаунту
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <a href="#"
+                       class="flex items-center gap-2 rounded-lg
+                              border border-[#15483E]/30 px-4 py-2.5
+                              text-sm font-semibold text-[#15483E]
+                              transition hover:bg-[#15483E]
+                              hover:text-white">
+
+                        <i data-lucide="pencil" class="h-4 w-4"></i>
+
+                        Редагувати
+
+                    </a>
+
+                </div>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                    <!-- Username -->
+                    <div>
+
+                        <p class="mb-2 text-sm font-medium text-gray-500">
+                            Ім'я користувача
+                        </p>
+
+                        <div class="flex items-center gap-3 rounded-xl
+                                    border border-gray-200 bg-gray-50
+                                    px-4 py-3.5">
+
+                            <i data-lucide="user"
+                               class="h-5 w-5 shrink-0 text-[#15483E]"></i>
+
+                            <span class="break-all font-medium text-gray-800">
+                                {{ user.username }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+
+                        <p class="mb-2 text-sm font-medium text-gray-500">
+                            Електронна пошта
+                        </p>
+
+                        <div class="flex items-center gap-3 rounded-xl
+                                    border border-gray-200 bg-gray-50
+                                    px-4 py-3.5">
+
+                            <i data-lucide="mail"
+                               class="h-5 w-5 shrink-0 text-[#15483E]"></i>
+
+                            <span class="break-all font-medium text-gray-800">
+                                {{ user.email|default:"Не вказано" }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Ім'я -->
+                    <div>
+
+                        <p class="mb-2 text-sm font-medium text-gray-500">
+                            Ім'я
+                        </p>
+
+                        <div class="flex items-center gap-3 rounded-xl
+                                    border border-gray-200 bg-gray-50
+                                    px-4 py-3.5">
+
+                            <i data-lucide="user-round"
+                               class="h-5 w-5 shrink-0 text-[#15483E]"></i>
+
+                            <span class="font-medium text-gray-800">
+                                {{ user.first_name|default:"Не вказано" }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Прізвище -->
+                    <div>
+
+                        <p class="mb-2 text-sm font-medium text-gray-500">
+                            Прізвище
+                        </p>
+
+                        <div class="flex items-center gap-3 rounded-xl
+                                    border border-gray-200 bg-gray-50
+                                    px-4 py-3.5">
+
+                            <i data-lucide="user-round"
+                               class="h-5 w-5 shrink-0 text-[#15483E]"></i>
+
+                            <span class="font-medium text-gray-800">
+                                {{ user.last_name|default:"Не вказано" }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Останні замовлення -->
+            <section id="orders"
+                     class="rounded-2xl border border-gray-200
+                            bg-white p-6 md:p-8">
+
+                <div class="mb-6 flex items-center gap-3">
+
+                    <div class="rounded-xl bg-[#F5EBDD] p-3">
+
+                        <i data-lucide="shopping-bag"
+                           class="h-6 w-6 text-[#15483E]"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2 class="text-xl font-bold text-[#15483E]">
+                            Останні замовлення
+                        </h2>
+
+                        <p class="mt-1 text-sm text-gray-500">
+                            Історія ваших покупок
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Порожній список замовлень -->
+                <div class="flex flex-col items-center rounded-xl
+                            border border-dashed border-gray-200
+                            bg-gray-50 px-6 py-10 text-center">
+
+                    <div class="mb-4 rounded-full bg-[#F5EBDD] p-5">
+
+                        <i data-lucide="package-open"
+                           class="h-10 w-10 text-[#15483E]"></i>
+
+                    </div>
+
+                    <h3 class="mb-2 text-lg font-bold text-[#15483E]">
+                        У вас ще немає замовлень
+                    </h3>
+
+                    <p class="mb-5 max-w-sm text-sm text-gray-500">
+                        Оберіть свою першу настільну гру
+                        та розпочніть нову пригоду!
+                    </p>
+
+                    <a href="{% url 'catalog:catalog' %}"
+                       class="inline-flex items-center gap-2
+                              rounded-lg bg-[#EF7108] px-5 py-3
+                              text-sm font-semibold text-white
+                              transition hover:bg-[#D85D00]">
+
+                        Перейти до каталогу
+
+                        <i data-lucide="arrow-right"
+                           class="h-4 w-4"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- Обрані товари -->
+            <section id="favorites"
+                     class="rounded-2xl border border-gray-200
+                            bg-white p-6 md:p-8">
+
+                <div class="mb-6 flex items-center gap-3">
+
+                    <div class="rounded-xl bg-[#F5EBDD] p-3">
+
+                        <i data-lucide="heart"
+                           class="h-6 w-6 text-[#15483E]"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2 class="text-xl font-bold text-[#15483E]">
+                            Обрані товари
+                        </h2>
+
+                        <p class="mt-1 text-sm text-gray-500">
+                            Ваша колекція улюблених ігор
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="flex flex-col items-center rounded-xl
+                            border border-dashed border-gray-200
+                            bg-gray-50 px-6 py-10 text-center">
+
+                    <div class="mb-4 rounded-full bg-orange-50 p-5">
+
+                        <i data-lucide="heart"
+                           class="h-10 w-10 text-[#EF7108]"></i>
+
+                    </div>
+
+                    <h3 class="mb-2 text-lg font-bold text-[#15483E]">
+                        Список обраного порожній
+                    </h3>
+
+                    <p class="mb-5 max-w-sm text-sm text-gray-500">
+                        Додавайте ігри в обране, щоб не загубити
+                        товари, які вам сподобалися.
+                    </p>
+
+                    <a href="{% url 'catalog:catalog' %}"
+                       class="inline-flex items-center gap-2 rounded-lg
+                              border border-[#15483E] px-5 py-3
+                              text-sm font-semibold text-[#15483E]
+                              transition hover:bg-[#15483E]
+                              hover:text-white">
+
+                        Переглянути товари
+
+                        <i data-lucide="arrow-right"
+                           class="h-4 w-4"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- Безпека та налаштування -->
+            <section id="settings"
+                     class="rounded-2xl border border-gray-200
+                            bg-white p-6 md:p-8">
+
+                <div class="mb-6 flex items-center gap-3">
+
+                    <div class="rounded-xl bg-[#F5EBDD] p-3">
+
+                        <i data-lucide="shield-check"
+                           class="h-6 w-6 text-[#15483E]"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2 class="text-xl font-bold text-[#15483E]">
+                            Безпека акаунту
+                        </h2>
+
+                        <p class="mt-1 text-sm text-gray-500">
+                            Керування паролем та доступом
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Зміна пароля -->
+                <div class="flex flex-col justify-between gap-4
+                            border-b border-gray-100 py-5
+                            sm:flex-row sm:items-center">
+
+                    <div class="flex items-center gap-4">
+
+                        <i data-lucide="lock-keyhole"
+                           class="h-6 w-6 shrink-0 text-[#15483E]"></i>
+
+                        <div>
+
+                            <h3 class="font-semibold text-gray-800">
+                                Пароль
+                            </h3>
+
+                            <p class="mt-1 text-sm text-gray-500">
+                                Оновіть пароль свого акаунту
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <a href="#"
+                       class="rounded-lg border border-gray-300
+                              px-4 py-2.5 text-center text-sm font-medium
+                              text-[#15483E] transition
+                              hover:border-[#15483E] hover:bg-[#FAF6EF]">
+
+                        Змінити пароль
+
+                    </a>
+
+                </div>
+
+                <!-- Останній вхід -->
+                <div class="flex flex-col justify-between gap-4
+                            border-b border-gray-100 py-5
+                            sm:flex-row sm:items-center">
+
+                    <div class="flex items-center gap-4">
+
+                        <i data-lucide="clock"
+                           class="h-6 w-6 shrink-0 text-[#15483E]"></i>
+
+                        <div>
+
+                            <h3 class="font-semibold text-gray-800">
+                                Останній вхід
+                            </h3>
+
+                            <p class="mt-1 text-sm text-gray-500">
+                                Остання авторизація в акаунті
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="text-sm font-medium text-gray-700">
+
+                        {{ user.last_login|date:"d.m.Y H:i" }}
+
+                    </span>
+
+                </div>
+
+                <!-- Logout -->
+                <div class="flex flex-col justify-between gap-4
+                            pt-5 sm:flex-row sm:items-center">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="rounded-xl bg-red-50 p-3">
+
+                            <i data-lucide="log-out"
+                               class="h-6 w-6 text-red-500"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="font-semibold text-gray-800">
+                                Вихід з акаунту
+                            </h3>
+
+                            <p class="mt-1 text-sm text-gray-500">
+                                Завершити поточний сеанс
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <form method="POST" action="{% url 'account:logout' %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="flex w-full items-center
+                                       justify-center gap-2 rounded-lg
+                                       border border-red-200 bg-red-50
+                                       px-5 py-2.5 text-sm font-semibold
+                                       text-red-600 transition
+                                       hover:bg-red-600 hover:text-white">
+
+                            <i data-lucide="log-out"
+                               class="h-4 w-4"></i>
+
+                            Вийти
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+{% endblock %}

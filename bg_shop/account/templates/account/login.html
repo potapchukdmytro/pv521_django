@@ -1,0 +1,431 @@
+{% extends 'base.html' %}
+
+{% block title %}Вхід{% endblock %}
+
+{% block content %}
+
+<main class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+
+    <div class="mx-auto max-w-5xl overflow-hidden rounded-2xl
+                border border-gray-200 bg-white shadow-sm">
+
+        <div class="grid grid-cols-1 md:grid-cols-2">
+
+            <!-- Ліва інформаційна частина -->
+             <div class="flex flex-col justify-center
+                        px-6 py-10 sm:p-10 lg:p-12">
+
+                <!-- Заголовок -->
+                <div class="mb-8">
+
+                    <div class="mb-5 inline-flex rounded-2xl
+                                bg-[#F5EBDD] p-4">
+
+                        <i data-lucide="log-in"
+                           class="h-8 w-8 text-[#15483E]"></i>
+
+                    </div>
+
+                    <h1 class="mb-3 text-3xl font-extrabold
+                               text-[#15483E]">
+
+                        Вхід до акаунту
+
+                    </h1>
+
+                    <p class="text-sm leading-relaxed text-gray-500">
+                        Введіть свої дані, щоб увійти
+                        до особистого кабінету.
+                    </p>
+
+                </div>
+
+                <!-- Форма авторизації -->
+                <form method="POST" class="space-y-5">
+
+                    {% csrf_token %}
+
+                    <!-- Загальні помилки -->
+                    {% if form.non_field_errors %}
+
+                        <div class="flex items-start gap-3 rounded-xl
+                                    border border-red-200 bg-red-50
+                                    p-4 text-sm text-red-600">
+
+                            <i data-lucide="circle-alert"
+                               class="mt-0.5 h-5 w-5 shrink-0"></i>
+
+                            <div>
+
+                                {% for error in form.non_field_errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+                    <!-- Ім'я користувача -->
+                    <div>
+
+                        <label for="{{ form.username.id_for_label }}"
+                               class="mb-2 block text-sm font-semibold
+                                      text-gray-700">
+
+                            Ім'я користувача
+
+                        </label>
+
+                        <div class="relative">
+
+                            <i data-lucide="user"
+                               class="absolute left-4 top-1/2 h-5 w-5
+                                      -translate-y-1/2 text-gray-400">
+                            </i>
+
+                            <input type="text"
+                                   id="{{ form.username.id_for_label }}"
+                                   name="{{ form.username.html_name }}"
+                                   value="{{ form.username.value|default_if_none:'' }}"
+                                   placeholder="Введіть ім'я користувача"
+                                   autocomplete="username"
+                                   required
+                                   class="w-full rounded-xl border
+                                          bg-gray-50 py-3.5 pl-12 pr-4
+                                          text-sm text-gray-800 outline-none
+                                          transition placeholder:text-gray-400
+                                          focus:bg-white focus:ring-2
+                                          {% if form.username.errors %}
+                                              border-red-400
+                                              focus:ring-red-100
+                                          {% else %}
+                                              border-gray-200
+                                              focus:border-[#15483E]
+                                              focus:ring-[#15483E]/10
+                                          {% endif %}">
+
+                        </div>
+
+                        {% for error in form.username.errors %}
+
+                            <p class="mt-2 flex items-center gap-1.5
+                                      text-xs text-red-600">
+
+                                <i data-lucide="circle-alert"
+                                   class="h-4 w-4 shrink-0"></i>
+
+                                {{ error }}
+
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- Пароль -->
+                    <div>
+
+                        <label for="{{ form.password.id_for_label }}"
+                               class="mb-2 block text-sm font-semibold
+                                      text-gray-700">
+
+                            Пароль
+
+                        </label>
+
+                        <div class="relative">
+
+                            <i data-lucide="lock-keyhole"
+                               class="absolute left-4 top-1/2 h-5 w-5
+                                      -translate-y-1/2 text-gray-400">
+                            </i>
+
+                            <input type="password"
+                                   id="{{ form.password.id_for_label }}"
+                                   name="{{ form.password.html_name }}"
+                                   placeholder="Введіть пароль"
+                                   autocomplete="current-password"
+                                   required
+                                   class="w-full rounded-xl border
+                                          bg-gray-50 py-3.5 pl-12 pr-4
+                                          text-sm text-gray-800 outline-none
+                                          transition placeholder:text-gray-400
+                                          focus:bg-white focus:ring-2
+                                          {% if form.password.errors %}
+                                              border-red-400
+                                              focus:ring-red-100
+                                          {% else %}
+                                              border-gray-200
+                                              focus:border-[#15483E]
+                                              focus:ring-[#15483E]/10
+                                          {% endif %}">
+
+                        </div>
+
+                        {% for error in form.password.errors %}
+
+                            <p class="mt-2 flex items-center gap-1.5
+                                      text-xs text-red-600">
+
+                                <i data-lucide="circle-alert"
+                                   class="h-4 w-4 shrink-0"></i>
+
+                                {{ error }}
+
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- Додаткові параметри -->
+                    <div class="flex flex-wrap items-center
+                                justify-between gap-3">
+
+                        <label class="flex cursor-pointer items-center
+                                      gap-2 text-sm text-gray-600">
+
+                            <input type="checkbox"
+                                   name="remember_me"
+                                   class="h-4 w-4 rounded
+                                          accent-[#15483E]">
+
+                            Запам'ятати мене
+
+                        </label>
+
+                        <a href="#"
+                           class="text-sm font-medium text-[#15483E]
+                                  transition hover:text-[#EF7108]
+                                  hover:underline">
+
+                            Забули пароль?
+
+                        </a>
+
+                    </div>
+
+                    <!-- Кнопка входу -->
+                    <button type="submit"
+                            class="flex w-full items-center justify-center
+                                   gap-2 rounded-xl bg-[#EF7108]
+                                   px-5 py-3.5 font-bold text-white
+                                   transition hover:bg-[#D85D00]
+                                   active:scale-[0.98]">
+
+                        <i data-lucide="log-in" class="h-5 w-5"></i>
+
+                        Увійти
+
+                    </button>
+
+                </form>
+
+                <!-- Розділювач -->
+                <div class="my-7 flex items-center gap-4">
+
+                    <div class="h-px flex-1 bg-gray-200"></div>
+
+                    <span class="text-xs text-gray-400">
+                        або
+                    </span>
+
+                    <div class="h-px flex-1 bg-gray-200"></div>
+
+                </div>
+
+                <!-- Перехід до реєстрації -->
+                <div class="rounded-xl bg-[#FAF6EF] p-5 text-center">
+
+                    <p class="mb-3 text-sm text-gray-600">
+                        Ще не маєте акаунту?
+                    </p>
+
+                    <a href="{% url 'account:register' %}"
+                       class="flex w-full items-center justify-center
+                              gap-2 rounded-xl border border-[#15483E]
+                              px-5 py-3 text-sm font-semibold
+                              text-[#15483E] transition
+                              hover:bg-[#15483E] hover:text-white">
+
+                        <i data-lucide="user-plus" class="h-5 w-5"></i>
+
+                        Створити акаунт
+
+                    </a>
+
+                </div>
+
+                <!-- Повернення на головну -->
+                <a href="{% url 'home:index' %}"
+                   class="mt-7 flex items-center justify-center gap-2
+                          text-sm text-gray-500 transition
+                          hover:text-[#15483E]">
+
+                    <i data-lucide="arrow-left" class="h-4 w-4"></i>
+
+                    Повернутися на головну
+
+                </a>
+
+            </div>
+            
+
+            <!-- Права частина: форма входу -->
+            <div class="relative hidden flex-col justify-between
+                        overflow-hidden bg-[#15483E] p-12
+                        text-white md:flex">
+
+                <!-- Декоративні елементи -->
+                <div class="absolute -right-20 -top-20 h-64 w-64
+                            rounded-full bg-white/5"></div>
+
+                <div class="absolute -bottom-24 -left-24 h-72 w-72
+                            rounded-full bg-white/5"></div>
+
+                <div class="relative z-10">
+
+                    <!-- Логотип -->
+                    <div class="mb-12 flex items-center gap-3">
+
+                        <i data-lucide="dice-5"
+                           class="h-12 w-12 text-[#EF7108]"></i>
+
+                        <span class="text-xl font-bold leading-tight">
+                            Магазин<br>
+                            настільних ігор
+                        </span>
+
+                    </div>
+
+                    <span class="mb-5 inline-flex items-center gap-2
+                                 rounded-full bg-white/10 px-4 py-2
+                                 text-xs font-medium text-[#F49A35]">
+
+                        <i data-lucide="sparkles" class="h-4 w-4"></i>
+
+                        Твоя наступна пригода чекає!
+
+                    </span>
+
+                    <h2 class="mb-5 text-4xl font-extrabold leading-tight">
+                        Раді бачити тебе знову!
+                    </h2>
+
+                    <p class="mb-10 leading-relaxed text-white/70">
+                        Увійди до свого акаунту та продовжуй
+                        відкривати захопливий світ настільних ігор.
+                    </p>
+
+                    <!-- Переваги -->
+                    <div class="space-y-6">
+
+                        <div class="flex items-center gap-4">
+
+                            <div class="rounded-xl bg-white/10 p-3">
+
+                                <i data-lucide="shopping-bag"
+                                   class="h-6 w-6 text-[#F49A35]"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3 class="font-semibold">
+                                    Твої замовлення
+                                </h3>
+
+                                <p class="mt-1 text-sm text-white/60">
+                                    Керуй покупками в одному місці
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="flex items-center gap-4">
+
+                            <div class="rounded-xl bg-white/10 p-3">
+
+                                <i data-lucide="heart"
+                                   class="h-6 w-6 text-[#F49A35]"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3 class="font-semibold">
+                                    Улюблені ігри
+                                </h3>
+
+                                <p class="mt-1 text-sm text-white/60">
+                                    Повертайся до обраних товарів
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="flex items-center gap-4">
+
+                            <div class="rounded-xl bg-white/10 p-3">
+
+                                <i data-lucide="gift"
+                                   class="h-6 w-6 text-[#F49A35]"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3 class="font-semibold">
+                                    Вигідні пропозиції
+                                </h3>
+
+                                <p class="mt-1 text-sm text-white/60">
+                                    Не пропускай цікаві акції та новинки
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Нижній блок -->
+                <div class="relative z-10 mt-12 flex items-center
+                            gap-3 rounded-xl border border-white/10
+                            bg-white/5 p-5">
+
+                    <i data-lucide="dices"
+                       class="h-8 w-8 shrink-0 text-[#F49A35]"></i>
+
+                    <p class="text-sm font-medium text-white/80">
+                        Збирай друзів. Починай гру!
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Безпека -->
+    <div class="mt-6 flex items-center justify-center
+                gap-2 text-xs text-gray-500">
+
+        <i data-lucide="shield-check"
+           class="h-4 w-4 text-[#15483E]"></i>
+
+        Безпечний вхід до особистого кабінету
+
+    </div>
+
+</main>
+
+{% endblock %}
