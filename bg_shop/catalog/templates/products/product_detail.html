@@ -233,19 +233,23 @@
                     </div>
 
                     <!-- Додати до кошика -->
-                    <button type="button"
-                            class="flex flex-1 items-center justify-center
-                                   gap-3 rounded-xl bg-[#EF7108]
-                                   px-6 py-3 text-base font-bold
-                                   text-white transition
-                                   hover:bg-[#D85D00]">
+                     <form method="post" action="{% url 'cart:add' product.id %}">
+                        {% csrf_token %}
+                
+                        <button type="submit"
+                                class="flex flex-1 items-center justify-center
+                                    gap-3 rounded-xl bg-[#EF7108]
+                                    px-6 py-3 text-base font-bold
+                                    text-white transition
+                                    hover:bg-[#D85D00]">
 
-                        <i data-lucide="shopping-cart"
-                           class="h-5 w-5"></i>
+                            <i data-lucide="shopping-cart"
+                            class="h-5 w-5"></i>
 
-                        Додати до кошика
+                            Додати до кошика
 
-                    </button>
+                        </button>
+                    </form>
 
                 </div>
 

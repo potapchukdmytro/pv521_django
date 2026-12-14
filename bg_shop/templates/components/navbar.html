@@ -87,7 +87,7 @@
             {% endif %}
 
             <!-- Кошик -->
-            <a href="/cart/"
+            <a href="{% url 'cart:cart' %}"
                class="flex items-center gap-2
                       bg-[#E9690C] hover:bg-orange-700
                       text-white px-5 py-3 rounded-xl
@@ -97,7 +97,7 @@
                    class="w-5 h-5">
                 </i>
 
-                <span>Кошик (0)</span>
+                <span>Кошик ({{ cart_count }})</span>
 
             </a>
 

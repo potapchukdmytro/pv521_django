@@ -96,14 +96,19 @@
                 {{ product.price|floatformat:0 }} ₴
             </span>
 
-            <button
-                type="button"
-                class="flex items-center justify-center gap-2 rounded-lg bg-[#EF7108] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#D85D00]"
-            >
-                <i data-lucide="shopping-cart" class="h-5 w-5"></i>
+            <form method="post" action="{% url 'cart:add' product.id %}">
+                {% csrf_token %}
+                
+                <button
+                    type="submit"
+                    class="flex items-center justify-center gap-2 rounded-lg bg-[#EF7108] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#D85D00]"
+                >
+                    <i data-lucide="shopping-cart" class="h-5 w-5"></i>
 
-                До кошика
-            </button>
+                    До кошика
+                </button>
+            </form>
+    
         </div>
     </div>
 </div>

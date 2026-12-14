@@ -1,0 +1,644 @@
+{% extends 'base.html' %}
+
+{% block title %}Кошик{% endblock %}
+
+{% block content %}
+
+
+<main class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+
+    <!-- Навігаційний шлях -->
+    <nav class="mb-8 flex items-center gap-2 text-sm text-gray-500">
+
+        <a href="/" class="flex items-center gap-2 hover:text-[#15483E]">
+            <i data-lucide="house" class="h-4 w-4"></i>
+            Головна
+        </a>
+
+        <i data-lucide="chevron-right" class="h-4 w-4"></i>
+
+        <span class="font-medium text-[#15483E]">
+            Кошик
+        </span>
+
+    </nav>
+
+    <!-- Заголовок -->
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+
+        <div>
+            <h1 class="mb-2 text-3xl font-extrabold text-[#15483E]
+                       md:text-4xl">
+                Кошик
+            </h1>
+
+            <p class="text-gray-500">
+                Перегляньте товари перед оформленням замовлення.
+            </p>
+        </div>
+
+        <a href="{% url 'catalog:catalog' %}"
+           class="flex items-center gap-2 text-sm font-semibold
+                  text-[#15483E] transition hover:text-[#EF7108]">
+
+            <i data-lucide="arrow-left" class="h-4 w-4"></i>
+
+            Продовжити покупки
+        </a>
+
+    </div>
+
+    {% if items %}
+
+    <div class="grid grid-cols-1 items-start gap-8
+                lg:grid-cols-[minmax(0,1fr)_360px]">
+
+        <!-- Список товарів -->
+        <section class="overflow-hidden rounded-2xl
+                        border border-gray-200 bg-white">
+
+            <!-- Заголовок списку -->
+            <div class="flex items-center justify-between gap-3
+                        border-b border-gray-200 bg-[#FAF6EF]
+                        px-6 py-5">
+
+                <h2 class="flex items-center gap-3 text-lg
+                           font-bold text-[#15483E]">
+
+                    <i data-lucide="shopping-cart"
+                       class="h-6 w-6"></i>
+
+                    Товари у кошику
+
+                    <span class="rounded-full bg-[#15483E]/10
+                                 px-2.5 py-1 text-xs">
+
+                        {{ cart_count }}
+
+                    </span>
+
+                </h2>
+
+                <!-- Очистити кошик -->
+                <button type="button"
+                        class="flex items-center gap-2 text-sm
+                               text-gray-500 transition hover:text-red-600">
+
+                    <i data-lucide="trash-2" class="h-4 w-4"></i>
+
+                    <span class="hidden sm:inline">
+                        Очистити кошик
+                    </span>
+
+                </button>
+
+            </div>
+
+            <!-- Заголовки колонок -->
+            <div class="hidden grid-cols-[minmax(0,1fr)_110px_115px_110px_32px]
+                        items-center gap-4 border-b border-gray-200
+                        px-6 py-4 text-xs font-medium uppercase
+                        tracking-wide text-gray-500 xl:grid">
+
+                <span>Товар</span>
+
+                <span class="text-center">Ціна</span>
+
+                <span class="text-center">Кількість</span>
+
+                <span class="text-right">Сума</span>
+
+                <span></span>
+
+            </div>
+
+            <!-- Товари -->
+            <div class="divide-y divide-gray-200">
+
+                {% for item in items %}
+
+                <article class="grid grid-cols-1 items-center gap-4
+                                p-5 transition hover:bg-[#FAF6EF]/40
+                                sm:p-6
+                                xl:grid-cols-[minmax(0,1fr)_110px_115px_110px_32px]">
+
+                    <!-- Зображення та інформація -->
+                    <div class="flex min-w-0 items-center gap-4">
+
+                        <a href="{% url 'catalog:product_detail' item.product.id %}">
+                            <div class="flex h-24 w-24 shrink-0
+                                        items-center justify-center
+                                        overflow-hidden rounded-xl
+                                        border border-gray-100 bg-[#F5EBDD]">
+
+                                {% if item.product.image %}
+
+                                    <img src="{{ item.product.image }}"
+                                        alt="{{ item.product.name }}"
+                                        class="h-full w-full object-contain p-2">
+
+                                {% else %}
+
+                                    <i data-lucide="image"
+                                    class="h-8 w-8 text-gray-400"></i>
+
+                                {% endif %}
+
+                            </div>
+                        </a>
+
+                        <div class="min-w-0">
+
+                            <!-- Жанр -->
+                            <span class="mb-2 inline-block rounded-full
+                                         bg-[#F5EBDD] px-2.5 py-1
+                                         text-xs font-medium text-[#15483E]">
+
+                                {{ item.product.genre.name }}
+
+                            </span>
+
+                            <!-- Назва -->
+                            <a href="{% url 'catalog:product_detail' item.product.id %}">
+                                <h3 class="mb-2 font-bold text-[#15483E]">
+                                    
+                                    {{ item.product.name }}
+                                    
+                                </h3>
+                            </a>
+
+                            <!-- Характеристики -->
+                            <div class="flex flex-wrap items-center
+                                        gap-x-3 gap-y-1 text-xs
+                                        text-gray-500">
+
+                                <span class="flex items-center gap-1">
+
+                                    <i data-lucide="users"
+                                       class="h-3.5 w-3.5"></i>
+
+                                    {{ item.product.players }}
+
+                                </span>
+
+                                <span class="flex items-center gap-1">
+
+                                    <i data-lucide="clock"
+                                       class="h-3.5 w-3.5"></i>
+
+                                    {{ item.product.play_time }}
+
+                                </span>
+
+                                <span class="flex items-center gap-1">
+
+                                    <i data-lucide="languages"
+                                       class="h-3.5 w-3.5"></i>
+
+                                    {{ item.product.language }}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Ціна -->
+                    <div class="flex items-center justify-between
+                                gap-3 xl:justify-center">
+
+                        <span class="text-sm text-gray-500 xl:hidden">
+                            Ціна
+                        </span>
+
+                        <span class="whitespace-nowrap text-sm
+                                     font-semibold text-gray-700">
+
+                            {{ item.product.price|floatformat:2 }} ₴
+
+                        </span>
+
+                    </div>
+
+                    <!-- Кількість -->
+                    <div class="flex items-center justify-between
+                                gap-3 xl:justify-center">
+
+                        <span class="text-sm text-gray-500 xl:hidden">
+                            Кількість
+                        </span>
+
+                        <div class="inline-flex items-center
+                                    overflow-hidden rounded-lg
+                                    border border-gray-300 bg-white">
+
+                            <button type="button"
+                                    aria-label="Зменшити кількість"
+                                    class="flex h-9 w-9 items-center
+                                           justify-center text-[#15483E]
+                                           transition hover:bg-[#F5EBDD]">
+
+                                <i data-lucide="minus"
+                                   class="h-4 w-4"></i>
+
+                            </button>
+
+                            <input type="text"
+                                   value="{{ item.quantity }}"
+                                   readonly
+                                   aria-label="Кількість товару"
+                                   class="w-9 border-0 bg-white
+                                          text-center text-sm
+                                          font-semibold outline-none">
+
+                            <button type="button"
+                                    aria-label="Збільшити кількість"
+                                    class="flex h-9 w-9 items-center
+                                           justify-center text-[#15483E]
+                                           transition hover:bg-[#F5EBDD]">
+
+                                <i data-lucide="plus"
+                                   class="h-4 w-4"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Загальна ціна товару -->
+                    <div class="flex items-center justify-between
+                                gap-3 xl:justify-end">
+
+                        <span class="text-sm text-gray-500 xl:hidden">
+                            Сума
+                        </span>
+
+                        <span class="whitespace-nowrap text-lg
+                                     font-extrabold text-[#15483E]">
+
+                            {{ item.total_price|floatformat:2 }} ₴
+
+                        </span>
+
+                    </div>
+
+                    <!-- Видалити товар -->
+                    <button type="button"
+                            aria-label="Видалити товар"
+                            class="flex h-9 items-center justify-center
+                                   gap-2 rounded-lg text-gray-400
+                                   transition hover:bg-red-50
+                                   hover:text-red-500 xl:w-9">
+
+                        <i data-lucide="trash-2" class="h-5 w-5"></i>
+
+                        <span class="text-sm xl:hidden">
+                            Видалити товар
+                        </span>
+
+                    </button>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Нижня частина списку -->
+            <div class="flex flex-wrap items-center justify-between
+                        gap-4 border-t border-gray-200 px-6 py-5">
+
+                <a href="{% url 'catalog:catalog' %}"
+                   class="flex items-center gap-2 text-sm
+                          font-semibold text-[#15483E]
+                          transition hover:text-[#EF7108]">
+
+                    <i data-lucide="arrow-left" class="h-4 w-4"></i>
+
+                    Продовжити покупки
+
+                </a>
+
+                <span class="text-sm text-gray-500">
+
+                    Кількість товарів:
+
+                    <strong class="text-[#15483E]">
+                        {{ cart_count }}
+                    </strong>
+
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- Права панель -->
+        <aside class="space-y-5 lg:sticky lg:top-6">
+
+            <!-- Підсумок замовлення -->
+            <section class="rounded-2xl border border-gray-200
+                            bg-[#FAF6EF] p-6">
+
+                <h2 class="mb-6 text-xl font-bold text-[#15483E]">
+                    Ваше замовлення
+                </h2>
+
+                <div class="space-y-4 text-sm">
+
+                    <div class="flex items-center justify-between gap-3">
+
+                        <span class="text-gray-600">
+                            Товари ({{ cart_count }})
+                        </span>
+
+                        <span class="font-semibold text-gray-800">
+                            {{ total_price|floatformat:2 }} ₴
+                        </span>
+
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3">
+
+                        <span class="text-gray-600">
+                            Доставка
+                        </span>
+
+                        <span class="text-right text-gray-500">
+                            При оформленні
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- Промокод -->
+                <div class="mt-6 border-t border-[#DDD3C3] pt-6">
+
+                    <label for="promo-code"
+                           class="mb-3 flex items-center gap-2
+                                  text-sm font-semibold text-[#15483E]">
+
+                        <i data-lucide="ticket-percent"
+                           class="h-5 w-5"></i>
+
+                        Маєте промокод?
+
+                    </label>
+
+                    <div class="flex gap-2">
+
+                        <input type="text"
+                               id="promo-code"
+                               name="promo_code"
+                               placeholder="Введіть код"
+                               class="min-w-0 flex-1 rounded-lg
+                                      border border-gray-300 bg-white
+                                      px-3 py-3 text-sm outline-none
+                                      focus:border-[#15483E]">
+
+                        <button type="button"
+                                class="rounded-lg bg-[#15483E]
+                                       px-4 py-3 text-sm font-semibold
+                                       text-white transition
+                                       hover:bg-[#10392F]">
+
+                            ОК
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Загальна сума -->
+                <div class="mt-6 border-t border-[#DDD3C3] pt-6">
+
+                    <div class="mb-6 flex flex-wrap items-center
+                                justify-between gap-2">
+
+                        <span class="text-lg font-bold text-[#15483E]">
+                            Разом
+                        </span>
+
+                        <span class="text-3xl font-extrabold
+                                     text-[#15483E]">
+
+                            {{ total_price|floatformat:2 }} ₴
+
+                        </span>
+
+                    </div>
+
+                    <button type="button"
+                            class="flex w-full items-center
+                                   justify-center gap-3 rounded-xl
+                                   bg-[#EF7108] px-5 py-4
+                                   font-bold text-white transition
+                                   hover:bg-[#D85D00]
+                                   active:scale-[0.98]">
+
+                        Оформити замовлення
+
+                        <i data-lucide="arrow-right"
+                           class="h-5 w-5"></i>
+
+                    </button>
+
+                    <p class="mt-4 flex items-center justify-center
+                              gap-2 text-xs text-gray-500">
+
+                        <i data-lucide="lock-keyhole"
+                           class="h-4 w-4"></i>
+
+                        Безпечне оформлення замовлення
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Інформація про доставку та оплату -->
+            <section class="space-y-5 rounded-2xl
+                            border border-gray-200 bg-white p-5">
+
+                <div class="flex items-center gap-4">
+
+                    <div class="shrink-0 rounded-xl bg-[#F5EBDD] p-3">
+
+                        <i data-lucide="truck"
+                           class="h-6 w-6 text-[#15483E]"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3 class="text-sm font-bold text-[#15483E]">
+                            Швидка доставка
+                        </h3>
+
+                        <p class="mt-1 text-xs text-gray-500">
+                            Доставка по всій Україні
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="flex items-center gap-4">
+
+                    <div class="shrink-0 rounded-xl bg-[#F5EBDD] p-3">
+
+                        <i data-lucide="wallet"
+                           class="h-6 w-6 text-[#15483E]"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3 class="text-sm font-bold text-[#15483E]">
+                            Зручна оплата
+                        </h3>
+
+                        <p class="mt-1 text-xs text-gray-500">
+                            Онлайн або при отриманні
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="flex items-center gap-4">
+
+                    <div class="shrink-0 rounded-xl bg-[#F5EBDD] p-3">
+
+                        <i data-lucide="shield-check"
+                           class="h-6 w-6 text-[#15483E]"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3 class="text-sm font-bold text-[#15483E]">
+                            Гарантія якості
+                        </h3>
+
+                        <p class="mt-1 text-xs text-gray-500">
+                            Оригінальні настільні ігри
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+    {% else %}
+
+    <!-- Порожній кошик -->
+    <section class="flex flex-col items-center justify-center
+                    rounded-2xl border border-gray-200
+                    bg-[#FAF6EF] px-6 py-20 text-center">
+
+        <div class="relative mb-6 flex h-28 w-28 items-center
+                    justify-center rounded-full bg-[#F5EBDD]">
+
+            <i data-lucide="shopping-cart"
+               class="h-14 w-14 text-[#15483E]"></i>
+
+            <div class="absolute -right-1 -top-1 flex h-9 w-9
+                        items-center justify-center rounded-full
+                        border-4 border-[#FAF6EF]
+                        bg-[#EF7108] font-bold text-white">
+
+                0
+
+            </div>
+
+        </div>
+
+        <h2 class="mb-3 text-2xl font-extrabold
+                   text-[#15483E] md:text-3xl">
+
+            Ваш кошик поки порожній
+
+        </h2>
+
+        <p class="mb-8 max-w-md leading-relaxed text-gray-500">
+
+            У каталозі на вас чекають цікаві настільні ігри.
+            Оберіть щось для себе, родини або друзів!
+
+        </p>
+
+        <a href="{% url 'catalog:catalog' %}"
+           class="inline-flex items-center justify-center
+                  gap-3 rounded-xl bg-[#EF7108] px-7 py-4
+                  font-semibold text-white transition
+                  hover:bg-[#D85D00]">
+
+            <i data-lucide="dice-5" class="h-5 w-5"></i>
+
+            Перейти до каталогу
+
+            <i data-lucide="arrow-right" class="h-5 w-5"></i>
+
+        </a>
+
+    </section>
+
+    {% endif %}
+
+    <!-- Рекомендовані товари -->
+    {% if recommended_products %}
+
+        <section class="mt-14">
+
+            <div class="mb-6 flex flex-wrap items-center
+                        justify-between gap-4">
+
+                <h2 class="text-2xl font-bold text-[#15483E]">
+                    Можливо, вам сподобається
+                </h2>
+
+                <a href="{% url 'catalog:catalog' %}"
+                   class="flex items-center gap-2 text-sm
+                          font-medium text-[#15483E]
+                          hover:underline">
+
+                    Усі товари
+
+                    <i data-lucide="arrow-right"
+                       class="h-4 w-4"></i>
+
+                </a>
+
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2
+                        lg:grid-cols-3 xl:grid-cols-4">
+
+                {% for product in recommended_products %}
+
+                    {% include 'components/product_card.html' %}
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+</main>
+
+
+{% endblock %}
