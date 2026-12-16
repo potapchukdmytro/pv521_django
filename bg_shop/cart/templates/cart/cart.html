@@ -80,17 +80,21 @@
                 </h2>
 
                 <!-- Очистити кошик -->
-                <button type="button"
+                <form method="post" action="{% url 'cart:clear' %}">
+                    {% csrf_token %}
+
+                    <button type="submit"
                         class="flex items-center gap-2 text-sm
-                               text-gray-500 transition hover:text-red-600">
-
-                    <i data-lucide="trash-2" class="h-4 w-4"></i>
-
-                    <span class="hidden sm:inline">
-                        Очистити кошик
-                    </span>
-
-                </button>
+                        text-gray-500 transition hover:text-red-600">
+                        
+                        <i data-lucide="trash-2" class="h-4 w-4"></i>
+                        
+                        <span class="hidden sm:inline">
+                            Очистити кошик
+                        </span>
+                    
+                    </button>
+                </form>
 
             </div>
 
@@ -234,16 +238,21 @@
                                     overflow-hidden rounded-lg
                                     border border-gray-300 bg-white">
 
-                            <button type="button"
-                                    aria-label="Зменшити кількість"
-                                    class="flex h-9 w-9 items-center
-                                           justify-center text-[#15483E]
-                                           transition hover:bg-[#F5EBDD]">
+                            <form method="post" action="{% url 'cart:decrease' item.id %}">
+                                {% csrf_token %}
 
-                                <i data-lucide="minus"
-                                   class="h-4 w-4"></i>
+                                <button type="submit"
+                                        {% if item.quantity <= 1 %}disabled{% endif %}
+                                        aria-label="Зменшити кількість"
+                                        class="flex h-9 w-9 items-center
+                                            justify-center text-[#15483E]
+                                            transition hover:bg-[#F5EBDD]">
 
-                            </button>
+                                    <i data-lucide="minus"
+                                    class="h-4 w-4"></i>
+
+                                </button>
+                            </form>
 
                             <input type="text"
                                    value="{{ item.quantity }}"
@@ -253,16 +262,20 @@
                                           text-center text-sm
                                           font-semibold outline-none">
 
-                            <button type="button"
+                            <form method="post" action="{% url 'cart:increase' item.id %}">
+                                {% csrf_token %}
+
+                                <button type="submit"
                                     aria-label="Збільшити кількість"
                                     class="flex h-9 w-9 items-center
-                                           justify-center text-[#15483E]
-                                           transition hover:bg-[#F5EBDD]">
-
-                                <i data-lucide="plus"
-                                   class="h-4 w-4"></i>
-
-                            </button>
+                                    justify-center text-[#15483E]
+                                    transition hover:bg-[#F5EBDD]">
+                                
+                                    <i data-lucide="plus"
+                                    class="h-4 w-4"></i>
+                                
+                                </button>
+                            </form>
 
                         </div>
 
@@ -286,20 +299,24 @@
                     </div>
 
                     <!-- Видалити товар -->
-                    <button type="button"
-                            aria-label="Видалити товар"
-                            class="flex h-9 items-center justify-center
-                                   gap-2 rounded-lg text-gray-400
-                                   transition hover:bg-red-50
-                                   hover:text-red-500 xl:w-9">
+                    <form method="post" action="{% url 'cart:remove' item.id %}">
+                        {% csrf_token %}
 
-                        <i data-lucide="trash-2" class="h-5 w-5"></i>
+                        <button type="submit"
+                                aria-label="Видалити товар"
+                                class="flex h-9 items-center justify-center
+                                    gap-2 rounded-lg text-gray-400
+                                    transition hover:bg-red-50
+                                    hover:text-red-500 xl:w-9">
 
-                        <span class="text-sm xl:hidden">
-                            Видалити товар
-                        </span>
+                            <i data-lucide="trash-2" class="h-5 w-5"></i>
 
-                    </button>
+                            <span class="text-sm xl:hidden">
+                                Видалити товар
+                            </span>
+
+                        </button>
+                    </form>
 
                 </article>
 

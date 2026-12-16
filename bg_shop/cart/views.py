@@ -37,3 +37,37 @@ def add_to_cart(request, product_id):
         return redirect(url)
 
     return redirect('catalog:catalog')
+
+@login_required(login_url='account:login')
+@require_POST
+def increase_quantity(request, item_id):
+    item = get_object_or_404(CartItem, id=item_id, user=request.user)
+
+    item.quantity = F('quantity') + 1
+    item.save(update_fields=['quantity'])
+
+    return redirect('cart:cart')
+
+@login_required(login_url='account:login')
+@require_POST
+def decrease_quantity(request, item_id):
+    item = get_object_or_404(CartItem, id=item_id, user=request.user)
+
+    CartItem.objects.filter(id=item.id, quantity__gt=1).update(quantity=F('quantity') - 1)
+
+    return redirect('cart:cart')
+
+@login_required(login_url='account:login')
+@require_POST
+def remove_item(request, item_id):
+    item = get_object_or_404(CartItem, id=item_id, user=request.user)
+
+    item.delete()
+    return redirect('cart:cart')
+
+@login_required(login_url='account:login')
+@require_POST
+def clear_cart(request):
+    CartItem.objects.filter(user=request.user).delete()
+
+    return redirect('cart:cart')
