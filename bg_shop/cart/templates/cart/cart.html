@@ -450,20 +450,23 @@
 
                     </div>
 
-                    <button type="button"
-                            class="flex w-full items-center
-                                   justify-center gap-3 rounded-xl
-                                   bg-[#EF7108] px-5 py-4
-                                   font-bold text-white transition
-                                   hover:bg-[#D85D00]
-                                   active:scale-[0.98]">
+                    <a href="{% url 'orders:checkout' %}">
+                        <button type="button"
+                                class="flex w-full items-center
+                                    justify-center gap-3 rounded-xl
+                                    bg-[#EF7108] px-5 py-4
+                                    font-bold text-white transition
+                                    hover:bg-[#D85D00]
+                                    hover:cursor-pointer
+                                    active:scale-[0.98]">
 
-                        Оформити замовлення
+                            Оформити замовлення
 
-                        <i data-lucide="arrow-right"
-                           class="h-5 w-5"></i>
+                            <i data-lucide="arrow-right"
+                            class="h-5 w-5"></i>
 
-                    </button>
+                        </button>
+                    </a>
 
                     <p class="mt-4 flex items-center justify-center
                               gap-2 text-xs text-gray-500">
