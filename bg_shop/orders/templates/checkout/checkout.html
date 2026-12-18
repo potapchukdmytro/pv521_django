@@ -4,6 +4,798 @@
 
 {% block content %}
 
-    <h1 class="text-sm text-green-500">Оформлення замовлення</h1>
+    
+<main class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+
+    <!-- Навігаційний шлях -->
+    <nav class="mb-8 flex flex-wrap items-center gap-2 text-sm text-gray-500">
+
+        <a href="{% url 'home:index' %}" class="flex items-center gap-2 hover:text-[#15483E]">
+            <i data-lucide="house" class="h-4 w-4"></i>
+            Головна
+        </a>
+
+        <i data-lucide="chevron-right" class="h-4 w-4"></i>
+
+        <a href="{% url 'catalog:catalog' %}"
+           class="hover:text-[#15483E]">
+            Каталог
+        </a>
+
+        <i data-lucide="chevron-right" class="h-4 w-4"></i>
+
+        <span class="font-medium text-[#15483E]">
+            Оформлення замовлення
+        </span>
+
+    </nav>
+
+    <!-- Заголовок -->
+    <div class="mb-8">
+
+        <h1 class="mb-2 text-3xl font-extrabold text-[#15483E]
+                   md:text-4xl">
+            Оформлення замовлення
+        </h1>
+
+        <p class="text-gray-500">
+            Заповніть контактні дані та адресу доставки.
+        </p>
+
+    </div>
+
+    <!-- Етапи оформлення -->
+    <div class="mb-8 flex items-center rounded-2xl
+                bg-[#FAF6EF] p-5 sm:p-6">
+
+        <div class="flex flex-1 items-center gap-3">
+
+            <div class="flex h-10 w-10 shrink-0 items-center
+                        justify-center rounded-full
+                        bg-[#15483E] text-white">
+
+                <i data-lucide="check" class="h-5 w-5"></i>
+
+            </div>
+
+            <span class="text-sm font-semibold text-[#15483E]">
+                Кошик
+            </span>
+
+        </div>
+
+        <div class="mx-3 h-px flex-1 bg-[#15483E]/30"></div>
+
+        <div class="flex flex-1 items-center gap-3">
+
+            <div class="flex h-10 w-10 shrink-0 items-center
+                        justify-center rounded-full
+                        bg-[#EF7108] text-white">
+
+                <i data-lucide="clipboard-list" class="h-5 w-5"></i>
+
+            </div>
+
+            <span class="text-sm font-semibold text-[#EF7108]">
+                Оформлення
+            </span>
+
+        </div>
+
+        <div class="mx-3 hidden h-px flex-1 bg-gray-300 sm:block"></div>
+
+        <div class="hidden flex-1 items-center gap-3 sm:flex">
+
+            <div class="flex h-10 w-10 shrink-0 items-center
+                        justify-center rounded-full
+                        border border-gray-300 text-gray-400">
+
+                <i data-lucide="package-check" class="h-5 w-5"></i>
+
+            </div>
+
+            <span class="text-sm font-medium text-gray-400">
+                Підтвердження
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- Форма оформлення замовлення -->
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="grid grid-cols-1 items-start gap-8
+                    lg:grid-cols-[minmax(0,1fr)_400px]">
+
+            <!-- Ліва частина -->
+            <div class="min-w-0 space-y-6">
+
+                <!-- Загальні помилки форми -->
+                {% if form.non_field_errors %}
+
+                    <div class="rounded-xl border border-red-200
+                                bg-red-50 p-4 text-sm text-red-600">
+
+                        {% for error in form.non_field_errors %}
+
+                            <p class="flex items-center gap-2">
+
+                                <i data-lucide="circle-alert"
+                                   class="h-4 w-4 shrink-0"></i>
+
+                                {{ error }}
+
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+                <!-- Контактна інформація -->
+                <section class="rounded-2xl border border-gray-200
+                                bg-white p-6 md:p-8">
+
+                    <div class="mb-7 flex items-center gap-4">
+
+                        <div class="rounded-xl bg-[#F5EBDD] p-3">
+
+                            <i data-lucide="user-round"
+                               class="h-6 w-6 text-[#15483E]"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2 class="text-xl font-bold text-[#15483E]">
+                                Контактна інформація
+                            </h2>
+
+                            <p class="mt-1 text-sm text-gray-500">
+                                Дані отримувача замовлення
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                        <!-- Ім'я -->
+                        <div>
+
+                            <label for="{{ form.first_name.id_for_label }}"
+                                   class="mb-2 block text-sm font-semibold
+                                          text-gray-700">
+
+                                Ім'я <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <div class="relative">
+
+                                <i data-lucide="user"
+                                   class="absolute left-4 top-1/2 h-5 w-5
+                                          -translate-y-1/2 text-gray-400">
+                                </i>
+
+                                <input type="text"
+                                       id="{{ form.first_name.id_for_label }}"
+                                       name="{{ form.first_name.html_name }}"
+                                       value="{{ form.first_name.value|default_if_none:'' }}"
+                                       placeholder="Введіть ім'я"
+                                       autocomplete="given-name"
+                                       maxlength="100"
+                                       required
+                                       class="w-full rounded-xl border
+                                              bg-gray-50 py-3.5 pl-12 pr-4
+                                              text-sm outline-none transition
+                                              focus:bg-white focus:ring-2
+                                              {% if form.first_name.errors %}
+                                                  border-red-400 focus:ring-red-100
+                                              {% else %}
+                                                  border-gray-200
+                                                  focus:border-[#15483E]
+                                                  focus:ring-[#15483E]/10
+                                              {% endif %}">
+
+                            </div>
+
+                            {% for error in form.first_name.errors %}
+
+                                <p class="mt-2 text-xs text-red-600">
+                                    {{ error }}
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- Прізвище -->
+                        <div>
+
+                            <label for="{{ form.last_name.id_for_label }}"
+                                   class="mb-2 block text-sm font-semibold
+                                          text-gray-700">
+
+                                Прізвище <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <div class="relative">
+
+                                <i data-lucide="user"
+                                   class="absolute left-4 top-1/2 h-5 w-5
+                                          -translate-y-1/2 text-gray-400">
+                                </i>
+
+                                <input type="text"
+                                       id="{{ form.last_name.id_for_label }}"
+                                       name="{{ form.last_name.html_name }}"
+                                       value="{{ form.last_name.value|default_if_none:'' }}"
+                                       placeholder="Введіть прізвище"
+                                       autocomplete="family-name"
+                                       maxlength="100"
+                                       required
+                                       class="w-full rounded-xl border
+                                              bg-gray-50 py-3.5 pl-12 pr-4
+                                              text-sm outline-none transition
+                                              focus:bg-white focus:ring-2
+                                              {% if form.last_name.errors %}
+                                                  border-red-400 focus:ring-red-100
+                                              {% else %}
+                                                  border-gray-200
+                                                  focus:border-[#15483E]
+                                                  focus:ring-[#15483E]/10
+                                              {% endif %}">
+
+                            </div>
+
+                            {% for error in form.last_name.errors %}
+
+                                <p class="mt-2 text-xs text-red-600">
+                                    {{ error }}
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- Електронна пошта -->
+                        <div>
+
+                            <label for="{{ form.email.id_for_label }}"
+                                   class="mb-2 block text-sm font-semibold
+                                          text-gray-700">
+
+                                Електронна пошта
+                                <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <div class="relative">
+
+                                <i data-lucide="mail"
+                                   class="absolute left-4 top-1/2 h-5 w-5
+                                          -translate-y-1/2 text-gray-400">
+                                </i>
+
+                                <input type="email"
+                                       id="{{ form.email.id_for_label }}"
+                                       name="{{ form.email.html_name }}"
+                                       value="{{ form.email.value|default_if_none:'' }}"
+                                       placeholder="example@gmail.com"
+                                       autocomplete="email"
+                                       maxlength="254"
+                                       required
+                                       class="w-full rounded-xl border
+                                              bg-gray-50 py-3.5 pl-12 pr-4
+                                              text-sm outline-none transition
+                                              focus:bg-white focus:ring-2
+                                              {% if form.email.errors %}
+                                                  border-red-400 focus:ring-red-100
+                                              {% else %}
+                                                  border-gray-200
+                                                  focus:border-[#15483E]
+                                                  focus:ring-[#15483E]/10
+                                              {% endif %}">
+
+                            </div>
+
+                            {% for error in form.email.errors %}
+
+                                <p class="mt-2 text-xs text-red-600">
+                                    {{ error }}
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- Номер телефону -->
+                        <div>
+
+                            <label for="{{ form.phone.id_for_label }}"
+                                   class="mb-2 block text-sm font-semibold
+                                          text-gray-700">
+
+                                Номер телефону
+                                <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <div class="relative">
+
+                                <i data-lucide="phone"
+                                   class="absolute left-4 top-1/2 h-5 w-5
+                                          -translate-y-1/2 text-gray-400">
+                                </i>
+
+                                <input type="tel"
+                                       id="{{ form.phone.id_for_label }}"
+                                       name="{{ form.phone.html_name }}"
+                                       value="{{ form.phone.value|default_if_none:'' }}"
+                                       placeholder="+380XXXXXXXXX"
+                                       autocomplete="tel"
+                                       maxlength="15"
+                                       required
+                                       class="w-full rounded-xl border
+                                              bg-gray-50 py-3.5 pl-12 pr-4
+                                              text-sm outline-none transition
+                                              focus:bg-white focus:ring-2
+                                              {% if form.phone.errors %}
+                                                  border-red-400 focus:ring-red-100
+                                              {% else %}
+                                                  border-gray-200
+                                                  focus:border-[#15483E]
+                                                  focus:ring-[#15483E]/10
+                                              {% endif %}">
+
+                            </div>
+
+                            {% for error in form.phone.errors %}
+
+                                <p class="mt-2 text-xs text-red-600">
+                                    {{ error }}
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Інформація про доставку -->
+                <section class="rounded-2xl border border-gray-200
+                                bg-white p-6 md:p-8">
+
+                    <div class="mb-7 flex items-center gap-4">
+
+                        <div class="rounded-xl bg-[#F5EBDD] p-3">
+
+                            <i data-lucide="truck"
+                               class="h-6 w-6 text-[#15483E]"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2 class="text-xl font-bold text-[#15483E]">
+                                Доставка
+                            </h2>
+
+                            <p class="mt-1 text-sm text-gray-500">
+                                Вкажіть адресу отримання товарів
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Адреса доставки -->
+                    <div>
+
+                        <label for="{{ form.address.id_for_label }}"
+                               class="mb-2 block text-sm font-semibold
+                                      text-gray-700">
+
+                            Адреса доставки
+                            <span class="text-red-500">*</span>
+
+                        </label>
+
+                        <div class="relative">
+
+                            <i data-lucide="map-pin"
+                               class="absolute left-4 top-4
+                                      h-5 w-5 text-gray-400">
+                            </i>
+
+                            <textarea
+                                id="{{ form.address.id_for_label }}"
+                                name="{{ form.address.html_name }}"
+                                rows="3"
+                                maxlength="150"
+                                autocomplete="street-address"
+                                placeholder="Місто, вулиця, будинок"
+                                required
+                                class="w-full resize-y rounded-xl border
+                                       bg-gray-50 py-3.5 pl-12 pr-4
+                                       text-sm outline-none transition
+                                       focus:bg-white focus:ring-2
+                                       {% if form.address.errors %}
+                                           border-red-400 focus:ring-red-100
+                                       {% else %}
+                                           border-gray-200
+                                           focus:border-[#15483E]
+                                           focus:ring-[#15483E]/10
+                                       {% endif %}">{{ form.address.value|default_if_none:'' }}</textarea>
+
+                        </div>
+
+                        {% for error in form.address.errors %}
+
+                            <p class="mt-2 text-xs text-red-600">
+                                {{ error }}
+                            </p>
+
+                        {% endfor %}
+
+                        <p class="mt-2 text-xs text-gray-500">
+
+                            Вкажіть повну адресу для доставки замовлення.
+
+                        </p>
+
+                    </div>
+
+                    <!-- Інформація про доставку -->
+                    <div class="mt-6 flex items-start gap-3
+                                rounded-xl bg-[#F5EBDD] p-4">
+
+                        <i data-lucide="info"
+                           class="mt-0.5 h-5 w-5 shrink-0
+                                  text-[#15483E]"></i>
+
+                        <div>
+
+                            <h3 class="mb-1 text-sm font-semibold
+                                       text-[#15483E]">
+
+                                Інформація про доставку
+
+                            </h3>
+
+                            <p class="text-sm leading-relaxed text-gray-600">
+
+                                Після оформлення замовлення наш менеджер
+                                зв'яжеться з вами для уточнення деталей
+                                доставки та оплати.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Повернення до кошика -->
+                {% url 'cart:cart' as cart_url %}
+
+                <a href="{{ cart_url|default:'/cart/' }}"
+                   class="inline-flex items-center gap-2 rounded-xl
+                          border border-gray-300 px-5 py-3
+                          text-sm font-semibold text-[#15483E]
+                          transition hover:border-[#15483E]
+                          hover:bg-[#FAF6EF]">
+
+                    <i data-lucide="arrow-left" class="h-4 w-4"></i>
+
+                    Повернутися до кошика
+
+                </a>
+
+            </div>
+
+            <!-- Права частина -->
+            <aside class="space-y-5 lg:sticky lg:top-6">
+
+                <!-- Підсумок замовлення -->
+                <section class="overflow-hidden rounded-2xl
+                                border border-gray-200 bg-white">
+
+                    <!-- Заголовок -->
+                    <div class="border-b border-gray-200
+                                bg-[#FAF6EF] px-6 py-5">
+
+                        <h2 class="flex items-center gap-3 text-xl
+                                   font-bold text-[#15483E]">
+
+                            <i data-lucide="shopping-bag"
+                               class="h-6 w-6"></i>
+
+                            Ваше замовлення
+
+                        </h2>
+
+                        <p class="mt-2 text-sm text-gray-500">
+
+                            Кількість товарів: {{ cart_count|default:0 }}
+
+                        </p>
+
+                    </div>
+
+                    <!-- Список товарів -->
+                    <div class="max-h-[380px] divide-y
+                                divide-gray-100 overflow-y-auto px-5">
+
+                        {% for item in items %}
+
+                            <div class="flex items-center gap-4 py-5">
+
+                                <!-- Зображення -->
+                                <a href="{% url 'catalog:product_detail' item.product.id %}">
+                                    <div class="flex h-20 w-20 shrink-0
+                                                items-center justify-center
+                                                overflow-hidden rounded-xl
+                                                bg-[#F5EBDD]">
+
+                                        {% if item.product.image %}
+
+                                            <img src="{{ item.product.image }}"
+                                                alt="{{ item.product.name }}"
+                                                class="h-full w-full object-contain p-2">
+
+                                        {% else %}
+
+                                            <i data-lucide="image"
+                                            class="h-8 w-8 text-gray-400">
+                                            </i>
+
+                                        {% endif %}
+
+                                    </div>
+                                </a>
+
+                                <!-- Інформація про товар -->
+                                <div class="min-w-0 flex-1">
+
+                                    <a href="{% url 'catalog:product_detail' item.product.id %}">
+                                        <h3 class="mb-1 text-sm font-bold
+                                                text-[#15483E]">
+
+                                            {{ item.product.name }}
+
+                                        </h3>
+                                    </a>
+
+                                    <p class="mb-2 text-xs text-gray-500">
+
+                                        {{ item.product.genre.name }}
+
+                                    </p>
+
+                                    <div class="flex flex-wrap items-center
+                                                justify-between gap-2">
+
+                                        <span class="text-xs text-gray-500">
+
+                                            {{ item.quantity }} шт.
+
+                                        </span>
+
+                                        <span class="whitespace-nowrap
+                                                     font-bold text-[#15483E]">
+
+                                            {{ item.total_price|floatformat:2 }} ₴
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        {% empty %}
+
+                            <div class="py-8 text-center text-gray-500">
+
+                                <i data-lucide="shopping-cart"
+                                   class="mx-auto mb-3 h-10 w-10
+                                          text-gray-300"></i>
+
+                                Ваш кошик порожній
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- Підсумкова інформація -->
+                    <div class="border-t border-gray-200
+                                bg-[#FAF6EF] p-6">
+
+                        <div class="space-y-4 text-sm">
+
+                            <div class="flex items-center
+                                        justify-between gap-3">
+
+                                <span class="text-gray-600">
+                                    Вартість товарів
+                                </span>
+
+                                <span class="font-semibold text-gray-800">
+
+                                    {{ total_price|default:0|floatformat:2 }} ₴
+
+                                </span>
+
+                            </div>
+
+                            <div class="flex items-center
+                                        justify-between gap-3">
+
+                                <span class="text-gray-600">
+                                    Доставка
+                                </span>
+
+                                <span class="text-right text-gray-500">
+                                    За тарифами перевізника
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Загальна сума -->
+                        <div class="my-6 border-t border-[#DDD3C3]"></div>
+
+                        <div class="mb-2 flex flex-wrap items-center
+                                    justify-between gap-3">
+
+                            <span class="text-lg font-bold text-[#15483E]">
+                                Разом
+                            </span>
+
+                            <span class="text-3xl font-extrabold
+                                         text-[#15483E]">
+
+                                {{ total_price|default:0|floatformat:2 }} ₴
+
+                            </span>
+
+                        </div>
+
+                        <p class="mb-6 text-xs text-gray-500">
+                            Без урахування вартості доставки
+                        </p>
+
+                        <!-- Підтвердження замовлення -->
+                        <button type="submit"
+                                {% if not items %}disabled{% endif %}
+                                class="flex w-full items-center
+                                       justify-center gap-3 rounded-xl
+                                       bg-[#EF7108] px-5 py-4
+                                       font-bold text-white transition
+                                       hover:bg-[#D85D00]
+                                       active:scale-[0.98]
+                                       disabled:cursor-not-allowed
+                                       disabled:opacity-50">
+
+                            <i data-lucide="check-circle"
+                               class="h-5 w-5"></i>
+
+                            Підтвердити замовлення
+
+                        </button>
+
+                        <div class="mt-4 flex items-center
+                                    justify-center gap-2
+                                    text-xs text-gray-500">
+
+                            <i data-lucide="lock-keyhole"
+                               class="h-4 w-4 text-[#15483E]"></i>
+
+                            Безпечне оформлення замовлення
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Переваги магазину -->
+                <section class="space-y-5 rounded-2xl
+                                border border-gray-200 bg-white p-5">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="shrink-0 rounded-xl bg-[#F5EBDD] p-3">
+
+                            <i data-lucide="truck"
+                               class="h-6 w-6 text-[#15483E]"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-sm font-bold text-[#15483E]">
+                                Швидка доставка
+                            </h3>
+
+                            <p class="mt-1 text-xs text-gray-500">
+                                Доставляємо по всій Україні
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="shrink-0 rounded-xl bg-[#F5EBDD] p-3">
+
+                            <i data-lucide="shield-check"
+                               class="h-6 w-6 text-[#15483E]"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-sm font-bold text-[#15483E]">
+                                Гарантія якості
+                            </h3>
+
+                            <p class="mt-1 text-xs text-gray-500">
+                                Оригінальні настільні ігри
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="shrink-0 rounded-xl bg-[#F5EBDD] p-3">
+
+                            <i data-lucide="headset"
+                               class="h-6 w-6 text-[#15483E]"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-sm font-bold text-[#15483E]">
+                                Підтримка клієнтів
+                            </h3>
+
+                            <p class="mt-1 text-xs text-gray-500">
+                                Допоможемо з вашим замовленням
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </form>
+
+</main>
+
     
 {% endblock %}
